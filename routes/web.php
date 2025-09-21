@@ -18,3 +18,15 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+
+
+
+
+
+Route::prefix('products')->group(function () {
+    Route::view('/', 'products.index')->name('products.index');
+    Route::view('/create', 'products.create')->name('products.create');
+    Route::view('/products/show', 'products.show')->name('products.show');
+    Route::view('/{id}/edit', 'products.edit')->name('products.edit');
+});
