@@ -192,5 +192,168 @@
             @endforeach
         </div>
     </div>
+
+
+    <!-- Add this at the bottom of your product feed page -->
+
+<!-- Chat Widget -->
+<!-- Chat Widget -->
+<div id="chat-widget" class="minimized">
+    <div id="chat-header">
+        AI Chat <span id="chat-toggle">_</span>
+    </div>
+    <div id="chat-body"></div>
+    <input type="text" id="chat-input" placeholder="Ask me about products...">
+</div>
+
+<!-- Styles -->
+<!-- Styles -->
+<style>
+/* Chat Widget Container */
+/* Chat Widget Container */
+#chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    height: 400px;
+    border: 1px solid #0f1720; /* card color */
+    border-radius: 12px;
+    background: #0f1720; /* card background */
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+    transition: height 0.3s ease, width 0.3s ease;
+    color: #e6edf3; /* primary text */
+    cursor: pointer; /* allow click anywhere */
+}
+
+/* Minimized */
+#chat-widget.minimized {
+    height: 50px;
+    width: 220px;
+}
+
+/* Header */
+#chat-header {
+    background: #14B8A6; /* primary teal */
+    color: #0c1116; /* dark text */
+    padding: 10px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+}
+
+/* Toggle Button */
+#chat-toggle {
+    font-weight: bold;
+}
+
+/* Chat Body */
+#chat-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: #0c1116; /* app background */
+    color: #e6edf3;
+}
+
+/* Messages */
+#chat-body .message {
+    margin: 5px 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 80%;
+}
+
+/* User message */
+#chat-body .user {
+    background: #14B8A6; /* primary teal */
+    color: #0c1116; /* dark text */
+    align-self: flex-end;
+}
+
+/* Bot message */
+#chat-body .bot {
+    background: #0f1720; /* card background */
+    color: #e6edf3; /* primary text */
+    align-self: flex-start;
+}
+
+/* Input */
+#chat-input {
+    border: none;
+    border-top: 1px solid #0D9488; /* primary-600 */
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background: #0f1720; /* card */
+    color: #e6edf3;
+}
+
+/* Hide body and input when minimized */
+#chat-widget.minimized #chat-body,
+#chat-widget.minimized #chat-input {
+    display: none;
+}
+
+</style>
+
+
+<!-- Script -->
+<script>
+const chatWidget = document.getElementById('chat-widget');
+const chatBody = document.getElementById('chat-body');
+const chatInput = document.getElementById('chat-input');
+const chatToggle = document.getElementById('chat-toggle');
+
+// Open/close chat by clicking anywhere on header or minimized widget
+chatWidget.addEventListener('click', function(e) {
+    if(e.target.id !== 'chat-input') { // ignore typing clicks
+        chatWidget.classList.toggle('minimized');
+        chatToggle.textContent = chatWidget.classList.contains('minimized') ? '_' : '✖';
+    }
+});
+
+// Send message on Enter
+chatInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && chatInput.value.trim() !== '') {
+        const userMessage = chatInput.value;
+        addMessage(userMessage, 'user');
+        chatInput.value = '';
+
+        fetch('/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({ message: userMessage })
+        })
+        .then(res => res.json())
+        .then(data => addMessage(data.reply, 'bot'))
+        .catch(err => {
+            console.error(err);
+            addMessage("Sorry, I can't respond right now.", 'bot');
+        });
+    }
+});
+
+function addMessage(message, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message', sender);
+    msgDiv.textContent = message;
+    chatBody.appendChild(msgDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+</script>
+
 </body>
 </html>

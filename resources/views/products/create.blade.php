@@ -1,4 +1,10 @@
 
+@php
+    $user = [
+        'name' => 'Demo User',
+        'avatar' => 'https://via.placeholder.com/40'
+    ];
+@endphp
 
 
 
@@ -36,15 +42,19 @@
                     </a>
                     <h1>Create New Product</h1>
                 </div>
-                <img src="{{ $user['avatar'] ?? 'https://via.placeholder.com/40' }}" 
-                     alt="{{ $user['name'] ?? 'User' }}" class="avatar">
+
+            <img src="{{ data_get($user, 'avatar', 'https://via.placeholder.com/40') }}" 
+     alt="{{ data_get($user, 'name', 'User') }}" 
+     class="avatar">
+
+
             </div>
         </div>
     </nav>
 
     <div class="container container--narrow" style="padding-top: 32px; padding-bottom: 32px;">
-       <form action="#" method="POST" enctype="multipart/form-data">
-           <!-- @csrf-->
+<form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
             
             <!-- Product Image Upload -->
             <div class="card">
