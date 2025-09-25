@@ -31,9 +31,9 @@ Route::prefix('cart')->group(function () {
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/history', [OrderController::class, 'history'])->name('orders.history'); 
+    Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');         
     Route::post('/checkout', [OrderController::class, 'checkout'])->name('orders.checkout');
-    Route::get('/orders/history', [OrderController::class, 'history'])->name('orders.history');
 });
 
 

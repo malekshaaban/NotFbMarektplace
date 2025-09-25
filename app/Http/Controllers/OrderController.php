@@ -10,6 +10,10 @@ use App\Models\OrderItem;
 
 class OrderController extends Controller
 {
+    private function getCartKey()
+    {
+        return auth()->check() ? "cart_" . auth()->id() : "cart_guest";
+    }
     /**
      * Show all orders of the logged-in user
      */
@@ -36,7 +40,8 @@ class OrderController extends Controller
      */
     public function checkout(Request $request)
     {
-        $cart = session('cart', []);
+        $cartKey = $this->getCartKey();
+        $cart = session($cartKey, []);
 
         if (empty($cart)) {
             return redirect()->back()->with('error', 'Your cart is empty');
@@ -67,7 +72,7 @@ class OrderController extends Controller
             DB::commit();
 
             // 3. Clear cart
-            session()->forget('cart');
+            session()->forget($cartKey);
 
             return redirect()->route('orders.show', $order->id)
                              ->with('success', 'Order placed successfully!');
