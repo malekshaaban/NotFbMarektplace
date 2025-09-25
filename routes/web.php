@@ -1,7 +1,8 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\auth;
+// REMOVE this line (wrong namespace, unused):
+// use App\Http\Controllers\auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,7 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.update-avatar');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/u/{username}', [ProfileController::class, 'show'])->name('profile.show');
-
 });
 
+// FIX the constant name to __DIR__
 require __DIR__.'/auth.php';
