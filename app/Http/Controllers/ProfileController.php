@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
@@ -11,7 +12,7 @@ use Illuminate\View\View;
 class ProfileController extends Controller
 {
     /**
-     * Show profile/settings page.
+     * Display the user's profile form.
      */
     public function edit(Request $request): View
     {
@@ -21,46 +22,19 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update profile info (name, email, bio, etc.).
+     * Update the user's profile information.
      */
-    public function update(Request $request): RedirectResponse
+    public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $user = $request->user();
+        $request->user()->fill($request->validated());
 
-        $request->validate([
-            'name'   => ['required', 'string', 'max:255'],
-            'email'  => ['nullable', 'email', 'max:255'],
-            'bio'    => ['nullable', 'string'],
-        ]);
-
-        $user->fill($request->only('name', 'bio'));
-
-        if ($request->filled('email') && $user->email !== $request->email) {
-            $user->email = $request->email;
-            $user->email_verified_at = null; // reset if changed
+        if ($request->user()->isDirty('email')) {
+            $request->user()->email_verified_at = null;
         }
 
-        $user->save();
+        $request->user()->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
-    }
-
-    /**
-     * Update avatar separately.
-     */
-    public function updateAvatar(Request $request): RedirectResponse
-    {
-        $user = $request->user();
-
-        $request->validate([
-            'avatar' => ['required', 'image', 'max:2048'],
-        ]);
-
-        $path = $request->file('avatar')->store('avatars', 'public');
-        $user->avatar_path = $path;
-        $user->save();
-
-        return Redirect::route('profile.edit')->with('status', 'profile-picture-updated');
     }
 
     /**
@@ -68,13 +42,14 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        $request->validate([
+        $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
 
         $user = $request->user();
 
         Auth::logout();
+
         $user->delete();
 
         $request->session()->invalidate();
@@ -82,17 +57,4 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
-
-    /**
-     * Show a user's public profile by username.
-     */
-    public function show(string $username): View
-    {
-    $user = \App\Models\User::where('username', $username)->firstOrFail();
-
-    return view('profile.show', [
-        'user' => $user,
-    ]);
-    }
-
 }
