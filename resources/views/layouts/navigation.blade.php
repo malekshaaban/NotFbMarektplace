@@ -1,23 +1,31 @@
-<nav x-data="{ open: false }" class="bg-gray-800 border-bborder-gray-700">
+<nav x-data="{ open: false }" class="bg-gray-800 border-b border-gray-700">
     <x-slot name="content">
-                        <x-dropdown-link :href="route('settings.edit')">
-                            {{ __('Settings') }}
-                        </x-dropdown-link>
+        <x-dropdown-link :href="route('profile.edit')">
+            {{ __('Profile') }}
+        </x-dropdown-link>
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <x-dropdown-link :href="route('logout')"
+                onclick="event.preventDefault();
+                         this.closest('form').submit();">
+                {{ __('Log Out') }}
+            </x-dropdown-link>
+        </form>
+    </x-slot>
 
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
     <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('settings.edit')">
-                    {{ __('Settings') }}
-                </x-responsive-nav-link>
+        <x-responsive-nav-link :href="route('profile.edit')">
+            {{ __('Profile') }}
+        </x-responsive-nav-link>
 
-                <form method="POST" action="{{ route('logout') }}">
-    </nav>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <x-responsive-nav-link :href="route('logout')"
+                onclick="event.preventDefault();
+                         this.closest('form').submit();">
+                {{ __('Log Out') }}
+            </x-responsive-nav-link>
+        </form>
+    </div>
+</nav>
