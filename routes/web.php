@@ -1,21 +1,26 @@
 <?php
 
-use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : view('welcome');
+})->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// ---------------- PROFILE ROUTES ---------------- //
 Route::middleware('auth')->group(function () {
-    Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
-    Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
-    Route::post('/settings/profile-picture', [SettingsController::class, 'updateProfilePicture'])->name('settings.update-profile-picture');
-    Route::delete('/settings', [SettingsController::class, 'destroy'])->name('settings.destroy');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.update-avatar');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/u/{username}', [ProfileController::class, 'show'])->name('profile.show');
+
 });
 
 require __DIR__.'/auth.php';
