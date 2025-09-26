@@ -8,28 +8,14 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    @php
-        // Mock product
-        $product = (object)[
-            'id' => 1,
-            'name' => 'Premium Laravel Course',
-            'category' => 'Education',
-            'price' => '99.99',
-            'in_stock' => true,
-            'user' => (object)['name' => 'Tech Academy'],
-            'sales_count' => 342,
-            'description' => 'Complete Laravel development course from beginner to advanced level. This comprehensive course covers everything you need to know to build professional web applications with Laravel.',
-            'tags' => 'Laravel,PHP,Backend,API,Course',
-            'image' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop'
-        ];
-    @endphp
+ 
 
     <!-- Navigation -->
     <nav class="nav">
         <div class="container">
             <div class="nav-content">
                 <div class="nav-title">
-                    <a href="#" class="btn-back">
+                    <a href="/products" class="btn-back">
                         <i class="fas fa-arrow-left"></i>
                     </a>
                     <h1>Product Details</h1>
@@ -50,14 +36,15 @@
             <!-- Product Image -->
             <div>
                 <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="{{ $product->image }}" alt="{{ $product->name }}" style="width: 100%; height: 400px; object-fit: cover;">
-                </div>
+<img src="{{ !empty($product->image) ? asset('storage/' . $product->image) : asset('images/default-product.png') }}"
+     alt="{{ $product->name }}"
+     style="width: 100%; height: 400px; object-fit: cover;">                </div>
 
-                <div class="grid grid--three" style="margin-top: 16px;">
+                <!-- <div class="grid grid--three" style="margin-top: 16px;">
                     <div style="aspect-ratio: 1; background: #f8f9fa; border-radius: 6px; border: 1px solid #ddd;"></div>
                     <div style="aspect-ratio: 1; background: #f8f9fa; border-radius: 6px; border: 1px solid #ddd;"></div>
                     <div style="aspect-ratio: 1; background: #f8f9fa; border-radius: 6px; border: 1px solid #ddd;"></div>
-                </div>
+                </div> -->
             </div>
 
             <!-- Product Info -->
@@ -65,11 +52,11 @@
                 <div class="card">
                     <div style="margin-bottom: 24px;">
                         <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
-                            <span class="badge badge--category">{{ $product->category }}</span>
-                            <div class="rating">
+<span class="badge badge--category">{{ $product->category }}</span>
+                              <!-- <div class="rating">
                                 <i class="fas fa-star rating-stars"></i>
                                 <span>4.8 (124 reviews)</span>
-                            </div>
+                            </div> -->
                         </div>
                         <h1 style="margin-bottom: 16px;">{{ $product->name }}</h1>
 
@@ -88,16 +75,25 @@
                         </div>
                     </div>
 
-                    <div style="display: flex; gap: 12px; margin-bottom: 32px;">
-                        <button class="btn btn--primary btn--large" style="flex: 1;">
-                            <i class="fas fa-shopping-cart"></i> Add to Cart
-                        </button>
-                        <button class="btn btn--secondary btn--icon btn--large">
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
+    @if($product->in_stock)
+        <button class="btn btn--primary btn--large" style="flex: 1;">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+    @else
+        <button class="btn btn--disabled btn--large" style="flex: 1; background-color: #ccc; cursor: not-allowed;" disabled>
+            <i class="fas fa-shopping-cart"></i> Out of Stock
+        </button>
+        <span style="color: #dc2626; font-weight: 600;">Cannot add to cart because this product is out of stock.</span>
+    @endif
+</div>
+
+                        <!-- <button class="btn btn--secondary btn--icon btn--large">
                             <i class="fas fa-heart"></i>
                         </button>
                         <button class="btn btn--secondary btn--icon btn--large">
                             <i class="fas fa-share-alt"></i>
-                        </button>
+                        </button> -->
                     </div>
 
                     <div>

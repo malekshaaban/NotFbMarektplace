@@ -20,4 +20,10 @@ class Product extends Model
         'in_stock' => 'boolean',
         'is_digital' => 'boolean',
     ];
+
+    public function user()
+{
+    return $this->belongsTo(User::class, 'user_id');
+}
+
 }

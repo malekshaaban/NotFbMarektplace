@@ -6,95 +6,10 @@
     <title>Marketplace - Products</title>
     <link href="{{ asset('css/products.css') }}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
 </head>
 <body>
-    @php
-        // Mock categories
-        $categories = [
-            ['id' => 1, 'name' => 'Education'],
-            ['id' => 2, 'name' => 'Development'],
-            ['id' => 3, 'name' => 'Design'],
-            ['id' => 4, 'name' => 'Business'],
-            ['id' => 5, 'name' => 'Marketing'],
-            ['id' => 6, 'name' => 'Other'],
-        ];
-
-        // Mock products
-        $products = [
-            [
-                'id' => 1,
-                'title' => 'Premium Laravel Course',
-                'description' => 'Complete Laravel development course from beginner to advanced.',
-                'price' => 99.99,
-                'category_id' => 1,
-                'category_name' => 'Education',
-                'rating' => 4.8,
-                'reviews' => 124,
-                'seller' => 'Tech Academy',
-                'image' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop',
-            ],
-            [
-                'id' => 2,
-                'title' => 'React Component Library',
-                'description' => 'Professional React components with TypeScript support.',
-                'price' => 149.99,
-                'category_id' => 2,
-                'category_name' => 'Development',
-                'rating' => 4.9,
-                'reviews' => 89,
-                'seller' => 'UI Masters',
-                'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop',
-            ],
-            [
-                'id' => 3,
-                'title' => 'Database Design Masterclass',
-                'description' => 'Learn database design principles, normalization, and optimization techniques.',
-                'price' => 79.99,
-                'category_id' => 1,
-                'category_name' => 'Education',
-                'rating' => 4.7,
-                'reviews' => 203,
-                'seller' => 'Data Expert',
-                'image' => 'https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?w=400&h=250&fit=crop',
-            ],
-            [
-                'id' => 4,
-                'title' => 'Business Analytics Dashboard',
-                'description' => 'Analytics solution for business intelligence with real-time reporting.',
-                'price' => 199.99,
-                'category_id' => 4,
-                'category_name' => 'Business',
-                'rating' => 4.6,
-                'reviews' => 156,
-                'seller' => 'Business Pro',
-                'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop',
-            ],
-             [
-                'id' => 4,
-                'title' => 'Business Analytics Dashboard',
-                'description' => 'Analytics solution for business intelligence with real-time reporting.',
-                'price' => 199.99,
-                'category_id' => 4,
-                'category_name' => 'Business',
-                'rating' => 4.6,
-                'reviews' => 156,
-                'seller' => 'Business Pro',
-                'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop',
-            ],
-             [
-                'id' => 4,
-                'title' => 'Business Analytics Dashboard',
-                'description' => 'Analytics solution for business intelligence with real-time reporting.',
-                'price' => 199.99,
-                'category_id' => 4,
-                'category_name' => 'Business',
-                'rating' => 4.6,
-                'reviews' => 156,
-                'seller' => 'Business Pro',
-                'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop',
-            ],
-        ];
-    @endphp
+   
 
     <!-- Navigation -->
     <nav class="nav">
@@ -133,21 +48,24 @@
                 </div>
                 
                 <div class="field">
-                    <select id="category">
-                        <option value="all">All Categories</option>
-                        @foreach ($categories as $cat)
-                            <option value="{{ $cat['id'] }}">{{ $cat['name'] }}</option>
-                        @endforeach
-                    </select>
+                  <select id="category">
+    <option value="all">All Categories</option>
+    @foreach ($categories as $cat) 
+        <option value="{{ $cat['name'] }}">{{ $cat['name'] }}</option>
+    @endforeach
+</select>
+
                 </div>
                 
                 <div class="field">
-                    <select id="sort">
-                        <option value="newest">Newest First</option>
-                        <option value="price_low">Price: Low to High</option>
-                        <option value="price_high">Price: High to Low</option>
-                        <option value="popular">Most Popular</option>
-                    </select>
+                   <select id="sort">
+                        <option value="sort">Sort by</option>
+
+    <option value="newest">Newest First</option>
+    <option value="price_low">Price: Low to High</option>
+    <option value="price_high">Price: High to Low</option>
+</select>
+
                 </div>
             </div>
         </div>
@@ -156,16 +74,20 @@
         <div class="grid grid--products">
             @foreach ($products as $product)
                 <div class="product-card">
-                    <img src="{{ $product['image'] }}" alt="{{ $product['title'] }}" class="product-image">
+<img src="{{ !empty($product->image) ? asset('storage/' . $product->image) : asset('images/default-product.png') }}"
+     onerror="this.onerror=null;this.src='{{ asset('/storage/products/default-product.jpg') }}';"
+     alt="{{ $product->name }}"
+     class="product-image">
+
                     <div class="product-content">
                         <div class="product-meta">
-                            <span class="badge badge--category">{{ $product['category_name'] }}</span>
+                            <span class="badge badge--category">{{ $product->category }} </span>
                             <div class="rating">
                                 <i class="fas fa-star rating-stars"></i>
                                 <span>{{ $product['rating'] }} ({{ $product['reviews'] }})</span>
                             </div>
                         </div>
-                        <h3 class="product-title">{{ $product['title'] }}</h3>
+                        <h3 class="product-title">{{ $product->name }} </h3>
                         <p class="product-description">{{ $product['description'] }}</p>
                         <div class="product-footer">
                             <span class="product-price">${{ number_format($product['price'], 2) }}</span>
@@ -176,13 +98,13 @@
                             </div>
                         </div>
                         <div class="product-actions">
-                            <a href="{{ route('products.show') }}" class="btn btn--primary btn--small">
+                            <a href="{{ route('products.show', $product->id) }}" class="btn btn--primary btn--small">
                                 <i class="fas fa-eye"></i> View
                             </a>
 
-                            <button class="btn btn--secondary btn--icon btn--small">
+                            <!-- <button class="btn btn--secondary btn--icon btn--small">
                                 <i class="fas fa-heart"></i>
-                            </button>
+                            </button> -->
                             <button class="btn btn--secondary btn--icon btn--small">
                                 <i class="fas fa-shopping-cart"></i>
                             </button>
@@ -354,6 +276,182 @@ function addMessage(message, sender) {
 }
 
 </script>
+
+
+<script>
+const searchInput   = document.getElementById('search');
+const categorySelect = document.getElementById('category');
+const productsGrid  = document.querySelector('.grid--products');
+
+let allProducts = []; // store all products on page load
+
+// Fetch all products once on page load
+function loadAllProducts() {
+    fetch('/products/search') // no search param = all products
+        .then(res => res.json())
+        .then(data => {
+            allProducts = data;
+            renderProducts(allProducts);
+        })
+        .catch(err => console.error(err));
+}
+
+// Render products to grid
+function renderProducts(products) {
+    productsGrid.innerHTML = '';
+
+    if (products.length === 0) {
+        productsGrid.innerHTML = '<p>No products found.</p>';
+        return;
+    }
+
+    products.forEach(product => {
+        const img = product.image ? `/storage/${product.image}` : `/images/default-product.png`;
+
+        const card = `
+            <div class="product-card">
+                <img src="${img}" 
+                     onerror="this.onerror=null;this.src='/storage/products/default-product.jpg';"
+                     alt="${product.name}" class="product-image">
+
+                <div class="product-content">
+                    <div class="product-meta">
+                        <span class="badge badge--category">${product.category}</span>
+                        <div class="rating">
+                            <i class="fas fa-star rating-stars"></i>
+                            <span>${product.rating ?? 0} (${product.reviews ?? 0})</span>
+                        </div>
+                    </div>
+
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-description">${product.description ?? ''}</p>
+
+                    <div class="product-footer">
+                        <span class="product-price">$${Number(product.price).toFixed(2)}</span>
+                        <div class="product-seller">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=20&h=20&fit=crop&crop=face"
+                                 alt="Seller" class="avatar" style="width: 16px; height: 16px;">
+                            <span>${product.seller ?? 'Seller'}</span>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <a href="/products/${product.id}" class="btn btn--primary btn--small">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <button class="btn btn--secondary btn--icon btn--small">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        productsGrid.insertAdjacentHTML('beforeend', card);
+    });
+}
+
+
+// Fetch products from backend by search
+function fetchProducts(query = '', category = 'all') {
+    let url = `/products/search?search=${encodeURIComponent(query)}`;
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            // Filter by category if selected
+            if (category !== 'all') {
+                data = data.filter(p => p.category === category);
+            }
+            renderProducts(data);
+        })
+        .catch(err => console.error('Search error:', err));
+}
+
+// Trigger search on Enter
+searchInput.addEventListener('keypress', e => {
+    if (e.key === 'Enter') {
+        fetchProducts(searchInput.value.trim(), categorySelect.value);
+    }
+});
+
+// Trigger filter on category change
+categorySelect.addEventListener('change', e => {
+    const query = searchInput.value.trim();
+    const category = categorySelect.value;
+    
+    if (!query && category === 'all') {
+        renderProducts(allProducts); // reset to original list
+    } else {
+        fetchProducts(query, category);
+    }
+});
+
+// Reset products when search is cleared
+searchInput.addEventListener('input', e => {
+    const category = categorySelect.value;
+    if (e.target.value.trim() === '' && category === 'all') {
+        renderProducts(allProducts);
+    } else {
+        fetchProducts(e.target.value.trim(), category);
+    }
+});
+
+// Initial load
+window.addEventListener('DOMContentLoaded', loadAllProducts);
+
+
+
+
+const sortSelect = document.getElementById('sort');
+
+// Sort function
+function sortProducts(products, sortBy) {
+    let sorted = [...products]; // copy array
+    if (sortBy === 'newest') {
+        // Assuming 'created_at' exists in product
+        sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    } else if (sortBy === 'price_low') {
+        sorted.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'price_high') {
+        sorted.sort((a, b) => b.price - a.price);
+    }
+    return sorted;
+}
+
+// Trigger sorting whenever search or category changes
+function applyFilters() {
+    const query = searchInput.value.trim();
+    const category = categorySelect.value;
+    const sortBy = sortSelect.value;
+
+    let filtered = allProducts;
+
+    // Filter by search
+    if (query) {
+        filtered = filtered.filter(p => 
+            p.name.toLowerCase().includes(query.toLowerCase())
+        );
+    }
+
+    // Filter by category
+    if (category !== 'all') {
+        filtered = filtered.filter(p => p.category === category);
+    }
+
+    // Sort
+    filtered = sortProducts(filtered, sortBy);
+
+    renderProducts(filtered);
+}
+
+// Update event listeners
+searchInput.addEventListener('input', applyFilters);
+categorySelect.addEventListener('change', applyFilters);
+sortSelect.addEventListener('change', applyFilters);
+
+</script>
+
+
+
 
 </body>
 </html>

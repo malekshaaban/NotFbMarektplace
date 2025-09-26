@@ -26,20 +26,15 @@ require __DIR__.'/auth.php';
 
 
 
-// Products routes
-Route::prefix('products')->group(function () {
-    Route::view('/', 'products.index')->name('products.index');        // main page view
-    Route::view('/create', 'products.create')->name('products.create'); // create form view
-    Route::view('/products/show', 'products.show')->name('products.show');
-    Route::view('/edit', 'products.edit')->name('products.edit');
-});
-
-// Controller routes for CRUD
+// ✅ Products routes (controller only)
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
 Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+Route::get('/products/search', [ProductController::class, 'search'])->name('products.search');
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
 
 
 
+// ✅ Chat route
 Route::post('/chat', [ChatController::class, 'sendMessage'])->name('chat.send');

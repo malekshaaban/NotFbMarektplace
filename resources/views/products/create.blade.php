@@ -1,10 +1,4 @@
 
-@php
-    $user = [
-        'name' => 'Demo User',
-        'avatar' => 'https://via.placeholder.com/40'
-    ];
-@endphp
 
 
 
@@ -42,12 +36,8 @@
                     </a>
                     <h1>Create New Product</h1>
                 </div>
-
-            <img src="{{ data_get($user, 'avatar', 'https://via.placeholder.com/40') }}" 
-     alt="{{ data_get($user, 'name', 'User') }}" 
-     class="avatar">
-
-
+                <img src="{{ $user['avatar'] ?? 'https://via.placeholder.com/40' }}" 
+                     alt="{{ $user['name'] ?? 'User' }}" class="avatar">
             </div>
         </div>
     </nav>
