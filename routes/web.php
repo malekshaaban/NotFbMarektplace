@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ChatController;
 
 
 Route::get('/', function () {
@@ -38,3 +40,27 @@ Route::middleware(['auth'])->group(function () {
 
 
 require __DIR__.'/auth.php';
+
+
+
+
+
+// ✅ Products routes (controller only)
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+Route::get('/products/search', [ProductController::class, 'search'])->name('products.search');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+});
+
+// Dynamic route last
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+
+
+
+
+
+// ✅ Chat route
+Route::post('/chat', [ChatController::class, 'sendMessage'])->name('chat.send');

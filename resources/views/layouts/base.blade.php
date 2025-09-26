@@ -440,10 +440,13 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="" class="nav-link{{ Request::is('marketplace') ? ' active' : '' }}">
-                        <i class="bi {{ Request::is('marketplace') ? 'bi-bag-fill' : 'bi-bag' }} icon"></i>
-                        <span>Marketplace</span>
-                    </a>
+     <a href="{{ route('products.index') }}" class="nav-link">
+    <i class="bi bi-bag icon"></i>
+    <span>Marketplace</span>
+</a>
+
+
+
                 </li>
                 <li class="nav-item">
                     <a href="" class="nav-link{{ Request::is('add-post') ? ' active' : '' }}">
@@ -452,10 +455,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="" class="nav-link{{ Request::is('add-product') ? ' active' : '' }}">
-                        <i class="bi {{ Request::is('add-product') ? 'bi-bag-plus-fill' : 'bi-bag-plus' }} icon"></i>
-                        <span>Add Product</span>
-                    </a>
+              <a href="{{ route('products.create') }}" class="nav-link{{ Request::is('products/create') ? ' active' : '' }}">
+    <i class="bi {{ Request::is('products/create') ? 'bi-bag-plus-fill' : 'bi-bag-plus' }} icon"></i>
+    <span>Add Product</span>
+</a>
+
                 </li>
             </ul>
             
