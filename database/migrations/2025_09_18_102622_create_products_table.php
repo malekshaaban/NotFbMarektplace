@@ -7,18 +7,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
-        Schema::create('products', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('name');
-            $table->text('description');
-            $table->decimal('price', 10, 2);
-            $table->string('image')->nullable();
-            $table->timestamps();
-        });
-    }
+    public function up(): void {
+    Schema::create('products', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+        $table->string('name');
+        $table->text('description')->nullable();
+        $table->decimal('price', 10, 2);
+        $table->string('category')->nullable();   // NEW
+        $table->boolean('in_stock')->default(true); // NEW
+        $table->string('image')->nullable();       // NEW
+        $table->string('tags')->nullable();        // NEW (comma-separated or JSON)
+        $table->boolean('is_digital')->default(false); // NEW
+        $table->timestamps();
+    });
+}
+
 
     public function down(): void
     {
