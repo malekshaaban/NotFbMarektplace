@@ -36,9 +36,12 @@
             <!-- Product Image -->
             <div>
                 <div class="card" style="padding: 0; overflow: hidden;">
-<img src="{{ !empty($product->image) ? asset('storage/' . $product->image) : asset('images/default-product.png') }}"
-     alt="{{ $product->name }}"
-     style="width: 100%; height: 400px; object-fit: cover;">                </div>
+<img 
+    src="{{ $product->image ? asset('images/' . $product->image) : asset('images/default-product.jpg') }}"
+    alt="{{ $product->name }}"
+    style="width: 100%; height: 400px; object-fit: cover;"
+    onerror="this.onerror=null;this.src='{{ asset('images/default-product.jpg') }}';">
+             </div>
 
                 <!-- <div class="grid grid--three" style="margin-top: 16px;">
                     <div style="aspect-ratio: 1; background: #f8f9fa; border-radius: 6px; border: 1px solid #ddd;"></div>

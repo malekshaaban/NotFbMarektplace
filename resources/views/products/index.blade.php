@@ -71,49 +71,48 @@
         </div>
 
         <!-- Products Grid -->
-        <div class="grid grid--products">
-            @foreach ($products as $product)
-                <div class="product-card">
-<img src="{{ !empty($product->image) ? asset('storage/' . $product->image) : asset('images/default-product.png') }}"
-     onerror="this.onerror=null;this.src='{{ asset('/storage/products/default-product.jpg') }}';"
-     alt="{{ $product->name }}"
-     class="product-image">
+    <div class="grid grid--products">
+        @foreach ($products as $product)
+        <div class="product-card">
+          
+      <img 
+    src="{{ $product->image ? asset('images/' . $product->image) : asset('images/default-product.jpg') }}" 
+    alt="{{ $product->name }}" 
+    class="product-image"
+    onerror="this.onerror=null;this.src='{{ asset('images/default-product.jpg') }}';">
 
-                    <div class="product-content">
-                        <div class="product-meta">
-                            <span class="badge badge--category">{{ $product->category }} </span>
-                            <div class="rating">
-                                <i class="fas fa-star rating-stars"></i>
-                                <span>{{ $product['rating'] }} ({{ $product['reviews'] }})</span>
-                            </div>
-                        </div>
-                        <h3 class="product-title">{{ $product->name }} </h3>
-                        <p class="product-description">{{ $product['description'] }}</p>
-                        <div class="product-footer">
-                            <span class="product-price">${{ number_format($product['price'], 2) }}</span>
-                            <div class="product-seller">
-                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=20&h=20&fit=crop&crop=face" 
-                                     alt="Seller" class="avatar" style="width: 16px; height: 16px;">
-                                <span>{{ $product['seller'] }}</span>
-                            </div>
-                        </div>
-                        <div class="product-actions">
-                            <a href="{{ route('products.show', $product->id) }}" class="btn btn--primary btn--small">
-                                <i class="fas fa-eye"></i> View
-                            </a>
 
-                            <!-- <button class="btn btn--secondary btn--icon btn--small">
-                                <i class="fas fa-heart"></i>
-                            </button> -->
-                            <button class="btn btn--secondary btn--icon btn--small">
-                                <i class="fas fa-shopping-cart"></i>
-                            </button>
-                        </div>
+            <div class="product-content">
+                <div class="product-meta">
+                    <span class="badge badge--category">{{ $product->category }}</span>
+                    <div class="rating">
+                        <i class="fas fa-star rating-stars"></i>
+                        <span>{{ $product->rating ?? 0 }} ({{ $product->reviews ?? 0 }})</span>
                     </div>
                 </div>
-            @endforeach
+                <h3 class="product-title">{{ $product->name }}</h3>
+                <p class="product-description">{{ $product->description }}</p>
+                <div class="product-footer">
+                    <span class="product-price">${{ number_format($product->price,2) }}</span>
+                    <div class="product-seller">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=20&h=20&fit=crop&crop=face" 
+                             alt="Seller" class="avatar" style="width:16px;height:16px;">
+                        <span>{{ $product->seller ?? 'Seller' }}</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <a href="{{ route('products.show', $product->id) }}" class="btn btn--primary btn--small">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                    <button class="btn btn--secondary btn--icon btn--small">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
         </div>
+        @endforeach
     </div>
+</div>
 
 
     <!-- Add this at the bottom of your product feed page -->
@@ -306,13 +305,16 @@ function renderProducts(products) {
     }
 
     products.forEach(product => {
-        const img = product.image ? `/storage/${product.image}` : `/images/default-product.png`;
+        const img = product.image 
+            ? `/images/${product.image}` 
+            : '/images/default-product.jpg';
 
         const card = `
             <div class="product-card">
                 <img src="${img}" 
-                     onerror="this.onerror=null;this.src='/storage/products/default-product.jpg';"
-                     alt="${product.name}" class="product-image">
+                     alt="${product.name}" 
+                     class="product-image"
+                     onerror="this.onerror=null;this.src='/images/default-product.jpg';">
 
                 <div class="product-content">
                     <div class="product-meta">
@@ -322,10 +324,8 @@ function renderProducts(products) {
                             <span>${product.rating ?? 0} (${product.reviews ?? 0})</span>
                         </div>
                     </div>
-
                     <h3 class="product-title">${product.name}</h3>
                     <p class="product-description">${product.description ?? ''}</p>
-
                     <div class="product-footer">
                         <span class="product-price">$${Number(product.price).toFixed(2)}</span>
                         <div class="product-seller">
@@ -334,7 +334,6 @@ function renderProducts(products) {
                             <span>${product.seller ?? 'Seller'}</span>
                         </div>
                     </div>
-
                     <div class="product-actions">
                         <a href="/products/${product.id}" class="btn btn--primary btn--small">
                             <i class="fas fa-eye"></i> View
@@ -346,9 +345,11 @@ function renderProducts(products) {
                 </div>
             </div>
         `;
+
         productsGrid.insertAdjacentHTML('beforeend', card);
     });
 }
+
 
 
 // Fetch products from backend by search

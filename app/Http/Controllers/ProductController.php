@@ -86,9 +86,21 @@ public function create()
 
     $validated['category'] = $categoriesMap[$validated['category']] ?? 'Other';
 
-    if ($request->hasFile('image')) {
-        $validated['image'] = $request->file('image')->store('products', 'public');
-    }
+if ($request->hasFile('image')) {
+    // Store the file in /public/images and save only the filename
+    $file = $request->file('image');
+    $filename = time() . '_' . $file->getClientOriginalName();
+    $file->move(public_path('images'), $filename);
+
+    $validated['image'] = $filename; // ✅ only filename in DB
+} elseif ($request->filled('image')) {
+    // In case someone submits just a string (like laravel_course.jpg)
+    $validated['image'] = basename($request->input('image'));
+} else {
+    $validated['image'] = null;
+}
+
+
 
     $validated['is_digital'] = $request->has('is_digital') ? 1 : 0;
 
