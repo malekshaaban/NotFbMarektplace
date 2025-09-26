@@ -1,107 +1,47 @@
-{{-- resources/views/auth/login.blade.php --}}
-<!doctype html>
-<html lang="{{ str_replace('_','-', app()->getLocale()) }}">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>Sign in — {{ config('app.name','Laravel') }}</title>
+<x-guest-layout>
+    <!-- Session Status -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-  {{-- Tailwind (app.css) + page-specific CSS/JS --}}
-  @vite([
-    'resources/css/app.css',
-    'resources/js/app.js',
-    'resources/css/login.css',
-    'resources/js/login.js',
-  ])
-</head>
-<body>
-  <main class="page" role="main">
-    {{-- Aside / Visual --}}
-    <aside class="aside" aria-hidden="true">
-      <div class="grid"></div>
-      <div class="pitch">
-        <div class="brand">
-          <div class="logo" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M7 7V6a5 5 0 1 1 10 0v1" stroke="white" stroke-width="2" stroke-linecap="round"/>
-              <rect x="4" y="7" width="16" height="14" rx="3" stroke="white" stroke-width="2"/>
-            </svg>
-          </div>
-          {{ config('app.name','NotFbMarketplace') }}
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
-        <h1>Welcome back.</h1>
-        <p class="lead">Sign in to manage your shop, follow creators, and check out faster.</p>
-        <div class="badges">
-          <span class="badge">Password protected</span>
-          <span class="badge">One account for all</span>
+
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
+
+            <x-text-input id="password" class="block mt-1 w-full"
+                            type="password"
+                            name="password"
+                            required autocomplete="current-password" />
+
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
-      </div>
-    </aside>
 
-    {{-- Form side --}}
-    <section class="panel">
-      <div class="card" role="region" aria-labelledby="login-title">
-        <header class="card-head">
-          <h2 id="login-title" class="title">Sign in</h2>
-          <p class="subtitle">Use your email and password.</p>
-        </header>
+        <!-- Remember Me -->
+        <div class="block mt-4">
+            <label for="remember_me" class="inline-flex items-center">
+                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
+                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+            </label>
+        </div>
 
-        <div class="card-body">
-          <form method="POST" action="{{ route('login') }}" novalidate>
-            @csrf
-
-            <div class="form-grid">
-              {{-- Email --}}
-              <label for="email">Email</label>
-              <div>
-                <div class="field @error('email') is-invalid @enderror">
-                  <span style="font-family:var(--mono);opacity:.8">@</span>
-                  <input id="email" name="email" type="email"
-                         placeholder="you@example.com"
-                         autocomplete="username"
-                         value="{{ old('email') }}" required>
-                </div>
-                @error('email')<p class="error">{{ $message }}</p>@enderror
-              </div>
-
-              {{-- Password --}}
-              <label for="password">Password</label>
-              <div>
-                <div class="field @error('password') is-invalid @enderror">
-                  <input id="password" name="password" type="password" autocomplete="current-password" required>
-                  <button class="eyebtn" type="button" aria-label="Show password" data-eye="#password">👁</button>
-                </div>
-                @error('password')<p class="error">{{ $message }}</p>@enderror
-              </div>
-            </div>
-
-            {{-- Global errors --}}
-            @if ($errors->any())
-              <div class="hint" style="color:#ff7a85">Please check the highlighted fields.</div>
+        <div class="flex items-center justify-end mt-4">
+            @if (Route::has('password.request'))
+                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
             @endif
 
-            <div class="row-minor">
-              <label style="display:flex;gap:8px;align-items:center">
-                <input type="checkbox" name="remember"> Remember me
-              </label>
-              @if (Route::has('password.request'))
-                <a href="{{ route('password.request') }}">Forgot password?</a>
-              @endif
-            </div>
-
-            <div class="actions">
-              <button class="btn btn-primary" type="submit" id="loginBtn">Sign in</button>
-            </div>
-          </form>
-
-          <div class="footer">
-            <span>New here?</span>
-            <a href="{{ route('register') }}">Create your account</a>
-          </div>
+            <x-primary-button class="ms-3">
+                {{ __('Log in') }}
+            </x-primary-button>
         </div>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
+    </form>
+</x-guest-layout>
