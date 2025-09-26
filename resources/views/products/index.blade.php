@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shopping Cart - NotFbMarketplace</title>
-  <link rel="stylesheet" href="./resources/css/cart.css">
+  @vite(['resources/css/cart.css'])
+
 </head>
 
 <body>
@@ -138,7 +139,8 @@
     </footer>
   </div>
 
-  <script src="./resources/js/cart_UI.js"></script>
+  @vite(['resources/js/cart_UI.js'])
+
 </body>
 
 </html>

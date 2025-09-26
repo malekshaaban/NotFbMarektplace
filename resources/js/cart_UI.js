@@ -107,18 +107,7 @@ function renderCartItems() {
     `).join('');
 }
 
-// Update cart summary
-function updateCartSummary() {
-    const subtotal = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    const shipping = subtotal > 0 ? 29.99 : 0;
-    const tax = subtotal * 0.08;
-    const total = subtotal + shipping + tax;
 
-    document.getElementById('subtotal').textContent = `${subtotal.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-    document.getElementById('shipping').textContent = shipping > 0 ? `${shipping.toFixed(2)}` : 'FREE';
-    document.getElementById('tax').textContent = `${tax.toFixed(2)}`;
-    document.getElementById('total').textContent = `${total.toFixed(2)}`;
-}
 
 // Update cart count
 function updateCartCount() {

@@ -17,4 +17,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
+
+Route::get('/index', function () {
+    return view('products.index');
+});
+
+Route::get('/cart/history', function () {
+    return view('cart.history'); // <-- resources/views/cart/history.blade.php
+})->name('cart.history');
+
+
 require __DIR__.'/auth.php';
