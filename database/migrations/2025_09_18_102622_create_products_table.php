@@ -17,8 +17,6 @@ return new class extends Migration
         $table->string('category')->nullable();   // NEW
         $table->boolean('in_stock')->default(true); // NEW
         $table->string('image')->nullable();       // NEW
-        $table->string('tags')->nullable();        // NEW (comma-separated or JSON)
-         $table->float('rating', 2)->default(0); 
         $table->boolean('is_digital')->default(false);
         $table->timestamps();
     });
