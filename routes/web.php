@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
@@ -17,10 +18,16 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
+    Route::post('/settings/profile-picture', [SettingsController::class, 'updateProfilePicture'])->name('settings.update-profile-picture');
+    Route::delete('/settings', [SettingsController::class, 'destroy'])->name('settings.destroy');
+});
+
+  Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+
 
 
 Route::prefix('cart')->group(function () {
@@ -37,9 +44,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');         
     Route::post('/checkout', [OrderController::class, 'checkout'])->name('orders.checkout');
 });
-
-
 require __DIR__.'/auth.php';
+
 
 
 
@@ -58,9 +64,4 @@ Route::middleware('auth')->group(function () {
 // Dynamic route last
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
-
-
-
-
-// ✅ Chat route
 Route::post('/chat', [ChatController::class, 'sendMessage'])->name('chat.send');

@@ -119,24 +119,63 @@ if ($request->hasFile('image')) {
     $product = Product::with('user')->findOrFail($id);
     return view('products.product_show', compact('product'));
 }
-
 public function search(Request $request)
 {
     $query = Product::query();
 
+    // Search by name or description
     if ($request->filled('search')) {
-        $search = $request->search;
-        $query->where(function ($q) use ($search) {
-            $q->where('name', 'like', "%$search%")
-              ->orWhere('description', 'like', "%$search%");
-        });
+        $query->where('name', 'like', "%{$request->search}%")
+              ->orWhere('description', 'like', "%{$request->search}%");
     }
 
-    // Only take some results
-    $products = $query->take(20)->get();
+    // Filter by category (name)
+    if ($request->filled('category') && $request->category != 'all') {
+        $categories = $this->getCategories();
+        $catName = $categories[$request->category - 1]['name'] ?? null;
+        if ($catName) {
+            $query->where('category', $catName);
+        }
+    }
+
+    // Sorting
+    if ($request->filled('sort')) {
+        switch ($request->sort) {
+            case 'price_low':
+                $query->orderBy('price', 'asc');
+                break;
+            case 'price_high':
+                $query->orderBy('price', 'desc');
+                break;
+            case 'popular':
+                $query->orderBy('sales_count', 'desc');
+                break;
+            default: // newest
+                $query->orderBy('created_at', 'desc');
+                break;
+        }
+    } else {
+        $query->orderBy('created_at', 'desc'); // default
+    }
+
+    $products = $query->take(50)->get()->map(function($product) {
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'description' => $product->description,
+            'price' => $product->price,
+            'image' => $product->image,
+            'category' => $product->category,
+            'created_at' => $product->created_at,
+            'seller' => $product->user->name ?? 'Seller',
+        ];
+    });
 
     return response()->json($products);
 }
+
+
+
 
 
 }
