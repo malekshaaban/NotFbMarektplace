@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class ProductController extends Controller
 {
@@ -86,24 +88,25 @@ public function create()
 
     $validated['category'] = $categoriesMap[$validated['category']] ?? 'Other';
 
-    if ($request->hasFile('image')) {
-        $validated['image'] = $request->file('image')->store('products', 'public');
-    }
+if ($request->hasFile('image')) {
+    // Store the file in /public/images and save only the filename
+    $file = $request->file('image');
+    $filename = time() . '_' . $file->getClientOriginalName();
+    $file->move(public_path('images'), $filename);
+
+    $validated['image'] = $filename; // ✅ only filename in DB
+} elseif ($request->filled('image')) {
+    // In case someone submits just a string (like laravel_course.jpg)
+    $validated['image'] = basename($request->input('image'));
+} else {
+    $validated['image'] = null;
+}
+
+
 
     $validated['is_digital'] = $request->has('is_digital') ? 1 : 0;
 
-    // ✅ Ensure a user exists for dev/testing
-    $userId = \App\Models\User::first()?->id;
-    if (!$userId) {
-        // Create a dummy user dynamically
-        $dummyUser = \App\Models\User::create([
-            'name' => 'Demo User',
-            'email' => 'demo@example.com',
-            'password' => bcrypt('password'), // just for dev
-        ]);
-        $userId = $dummyUser->id;
-    }
-    $validated['user_id'] = $userId;
+      $validated['user_id'] = Auth::id();
 
     Product::create($validated);
 
@@ -116,24 +119,63 @@ public function create()
     $product = Product::with('user')->findOrFail($id);
     return view('products.product_show', compact('product'));
 }
-
 public function search(Request $request)
 {
     $query = Product::query();
 
+    // Search by name or description
     if ($request->filled('search')) {
-        $search = $request->search;
-        $query->where(function ($q) use ($search) {
-            $q->where('name', 'like', "%$search%")
-              ->orWhere('description', 'like', "%$search%");
-        });
+        $query->where('name', 'like', "%{$request->search}%")
+              ->orWhere('description', 'like', "%{$request->search}%");
     }
 
-    // Only take some results
-    $products = $query->take(20)->get();
+    // Filter by category (name)
+    if ($request->filled('category') && $request->category != 'all') {
+        $categories = $this->getCategories();
+        $catName = $categories[$request->category - 1]['name'] ?? null;
+        if ($catName) {
+            $query->where('category', $catName);
+        }
+    }
+
+    // Sorting
+    if ($request->filled('sort')) {
+        switch ($request->sort) {
+            case 'price_low':
+                $query->orderBy('price', 'asc');
+                break;
+            case 'price_high':
+                $query->orderBy('price', 'desc');
+                break;
+            case 'popular':
+                $query->orderBy('sales_count', 'desc');
+                break;
+            default: // newest
+                $query->orderBy('created_at', 'desc');
+                break;
+        }
+    } else {
+        $query->orderBy('created_at', 'desc'); // default
+    }
+
+    $products = $query->take(50)->get()->map(function($product) {
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'description' => $product->description,
+            'price' => $product->price,
+            'image' => $product->image,
+            'category' => $product->category,
+            'created_at' => $product->created_at,
+            'seller' => $product->user->name ?? 'Seller',
+        ];
+    });
 
     return response()->json($products);
 }
+
+
+
 
 
 }
