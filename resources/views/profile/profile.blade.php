@@ -142,7 +142,7 @@
 
       <div class="profile__head">
         <div class="avatar" id="avatarWrap">
-          <img id="avatarImg" alt="User avatar" src=""/>
+        <img src="{{ $user->avatar_url }}" alt="User avatar">
           <button class="avatar__edit" id="btnEditAvatar" type="button" aria-label="Change avatar">📷</button>
           <input type="file" id="avatarInput" accept="image/png, image/jpeg" hidden>
         </div>

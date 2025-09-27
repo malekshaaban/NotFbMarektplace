@@ -48,4 +48,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function getAvatarUrlAttribute(): string
+    {
+        if ($this->avatar_path) {
+            return asset($this->avatar_path); // generates full URL
+        }
+        // fallback to a default avatar
+        return asset('images/avatars/default.png');
+    }
+
 }
