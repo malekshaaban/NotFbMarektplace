@@ -388,3 +388,90 @@ h3 { font-size: clamp(16px, 2.0vw, 18px); font-weight: 600; line-height: 1.35; }
     .grid--products { grid-template-columns: 1fr; }
     .nav-content { flex-direction: column; gap: 12px; }
 }
+
+
+
+/* ================================
+   Edit Product Page Enhancements
+================================== */
+
+/* Upload Area + Remove Button */
+.upload-area {
+    position: relative;
+    background: var(--card);
+    color: var(--muted);
+}
+.upload-area:hover {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--card) 95%, var(--primary) 5%);
+}
+
+.remove-image {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--error);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.remove-image:hover {
+    background: #e53e3e;
+}
+
+/* Form Field Spacing */
+.field + .hint,
+.field + .error {
+    margin-top: 6px;
+    display: block;
+}
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Stats Cards */
+.card--compact .title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+.card--compact {
+    background: color-mix(in srgb, var(--card) 95%, var(--primary) 5%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-field);
+    text-align: center;
+    transition: background 0.2s;
+}
+.card--compact:hover {
+    background: color-mix(in srgb, var(--card) 90%, var(--primary) 10%);
+}
+
+/* Character Counter */
+#charCount {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Action Buttons Row */
+.actions {
+    margin-top: 32px;
+}
+.actions-group .btn {
+    min-width: 150px;
+}
+
+/* Improve Radio + Checkbox Layout */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+}

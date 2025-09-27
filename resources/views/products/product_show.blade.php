@@ -20,10 +20,22 @@
                     </a>
                     <h1>Product Details</h1>
                 </div>
-                <div class="nav-actions">
-                    <a href="#" class="btn btn--secondary btn--small">
-                        <i class="fas fa-edit"></i> Edit
-                    </a>
+     <div class="nav-actions" style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+    @auth
+        @if($product->user_id === auth()->id())
+            <a href="{{ route('products.edit', $product->id) }}" class="btn btn--secondary btn--small">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+        @endif
+    @endauth
+
+   
+</div>
+
+
+
+
+
                     <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face"
                          alt="Profile" class="avatar">
                 </div>

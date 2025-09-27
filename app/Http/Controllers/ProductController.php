@@ -176,6 +176,90 @@ public function search(Request $request)
 
 
 
+public function edit(Product $product)
+{
+    // Only allow owner to edit
+    if ($product->user_id !== auth()->id()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    $categories = $this->getCategories();
+    return view('products.edit', compact('product', 'categories'));
+}
+
+public function update(Request $request, Product $product)
+{
+
+
+    if ($product->user_id !== auth()->id()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+
+    $categoriesMap = [
+    'Education' => 'Education',
+    'Development' => 'Development',
+    'Design' => 'Design',
+    'Business' => 'Business',
+    'Marketing' => 'Marketing',
+    'Other' => 'Other'
+];
+
+
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'description' => 'required|string',
+        'price' => 'required|numeric|min:0',
+        'category' => 'required|string|max:255',
+        'in_stock' => 'required|boolean',
+        'image' => 'nullable|image|max:2048',
+        'tags' => 'nullable|string',
+        'is_digital' => 'nullable|boolean',
+    ]);
+
+    $validated['category'] = $categoriesMap[$validated['category']] ?? 'Other';
+
+    if ($request->hasFile('image')) {
+        $file = $request->file('image');
+        $filename = time() . '_' . $file->getClientOriginalName();
+        $file->move(public_path('images'), $filename);
+        $validated['image'] = $filename;
+    }
+
+    if ($request->has('remove_image')) {
+    // Delete the old image file if exists
+    if ($product->image && file_exists(public_path('images/' . $product->image))) {
+        unlink(public_path('images/' . $product->image));
+    }
+    $product->image = null; // Clear DB field
+}
+
+
+    $validated['is_digital'] = $request->has('is_digital') ? 1 : 0;
+
+    $product->update($validated);
+
+    return redirect()->route('products.show', $product->id)
+                     ->with('success', 'Product updated successfully!');
+}
+
+
+public function destroy(Product $product)
+{
+    // Optional: check if the authenticated user is the owner
+     if ($product->user_id !== auth()->id()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    // Delete image file if exists
+    if ($product->image && file_exists(public_path('images/' . $product->image))) {
+        unlink(public_path('images/' . $product->image));
+    }
+
+    $product->delete();
+
+    return redirect()->route('products.index')->with('success', 'Product deleted successfully!');
+}
 
 
 }

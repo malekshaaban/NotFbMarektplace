@@ -4,10 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Product - {{ $product->name ?? 'Product Name' }}</title>
-    <link href="{{ asset('css/marketplace.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/products.css') }}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
+
+
+@if(session('error'))
+<div class="toast toast--error" id="toastError">
+    {{ session('error') }}
+</div>
+<script>
+    const toast = document.getElementById('toastError');
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 4000);
+</script>
+@endif
+<style>
+.toast {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #e74c3c;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 9999;
+}
+</style>
+
     <!-- Navigation -->
     <nav class="nav">
         <div class="container">
@@ -41,7 +68,7 @@
                             <!-- Show existing image or placeholder -->
                             @if(isset($product->image) && $product->image)
                             <div style="position: relative;">
-                                <img src="{{ asset('storage/' . $product->image) }}" alt="Current product image" class="upload-preview">
+<img src="{{ asset('images/' . $product->image) }}" alt="Current Product Image" class="upload-preview">
                                 <button type="button" class="remove-image" onclick="removeImage()">
                                     <i class="fas fa-times"></i>
                                 </button>
@@ -120,21 +147,22 @@
                         @enderror
                     </div>
 
-                    <div class="field">
-                        <label class="label label--required">Category</label>
-                        <select name="category" id="category" required>
-                            <option value="">Select a category</option>
-                            <option value="education" {{ old('category', $product->category ?? 'education') == 'education' ? 'selected' : '' }}>Education</option>
-                            <option value="development" {{ old('category', $product->category ?? '') == 'development' ? 'selected' : '' }}>Development</option>
-                            <option value="design" {{ old('category', $product->category ?? '') == 'design' ? 'selected' : '' }}>Design</option>
-                            <option value="business" {{ old('category', $product->category ?? '') == 'business' ? 'selected' : '' }}>Business</option>
-                            <option value="marketing" {{ old('category', $product->category ?? '') == 'marketing' ? 'selected' : '' }}>Marketing</option>
-                            <option value="other" {{ old('category', $product->category ?? '') == 'other' ? 'selected' : '' }}>Other</option>
-                        </select>
-                        @error('category')
-                            <p class="error">{{ $message }}</p>
-                        @enderror
-                    </div>
+                   <div class="field">
+    <label class="label label--required">Category</label>
+   <select name="category" id="category" required>
+    <option value="Education" {{ old('category', $product->category ?? '') == 'Education' ? 'selected' : '' }}>Education</option>
+    <option value="Development" {{ old('category', $product->category ?? '') == 'Development' ? 'selected' : '' }}>Development</option>
+    <option value="Design" {{ old('category', $product->category ?? '') == 'Design' ? 'selected' : '' }}>Design</option>
+    <option value="Business" {{ old('category', $product->category ?? '') == 'Business' ? 'selected' : '' }}>Business</option>
+    <option value="Marketing" {{ old('category', $product->category ?? '') == 'Marketing' ? 'selected' : '' }}>Marketing</option>
+    <option value="Other" {{ old('category', $product->category ?? '') == 'Other' ? 'selected' : '' }}>Other</option>
+</select>
+
+    @error('category')
+        <p class="error">{{ $message }}</p>
+    @enderror
+</div>
+
                 </div>
             </div>
 
@@ -275,16 +303,45 @@
             }
         });
 
-        function removeImage() {
-            document.getElementById('productImage').value = '';
-            const preview = document.getElementById('imagePreview');
-            preview.innerHTML = `
-                <i class="fas fa-image upload-icon"></i>
-                <p class="subtitle">Click to upload new image</p>
-                <p class="hint">Recommended size: 800x600px</p>
-            `;
-            preview.style.padding = '48px 24px';
+  function removeImage() {
+    // Clear file input (new image)
+    document.getElementById('productImage').value = '';
+    const preview = document.getElementById('imagePreview');
+
+    preview.innerHTML = `
+        <i class="fas fa-image upload-icon"></i>
+        <p class="subtitle">Click to upload new image</p>
+        <p class="hint">Recommended size: 800x600px</p>
+    `;
+    preview.style.padding = '48px 24px';
+}
+
+function removeCurrentImage() {
+    if (confirm('Are you sure you want to remove the current image?')) {
+        const preview = document.getElementById('imagePreview');
+
+        // Replace with placeholder
+        preview.innerHTML = `
+            <i class="fas fa-image upload-icon"></i>
+            <p class="subtitle">Click to upload new image</p>
+            <p class="hint">Recommended size: 800x600px</p>
+        `;
+        preview.style.padding = '48px 24px';
+
+        // Add hidden input to notify backend
+        const form = document.querySelector('form');
+        let removeInput = document.querySelector('input[name="remove_image"]');
+        if (!removeInput) {
+            removeInput = document.createElement('input');
+            removeInput.type = 'hidden';
+            removeInput.name = 'remove_image';
+            removeInput.value = '1';
+            form.appendChild(removeInput);
         }
+    }
+}
+
+
 
         function removeCurrentImage() {
             if (confirm('Are you sure you want to remove the current image?')) {
