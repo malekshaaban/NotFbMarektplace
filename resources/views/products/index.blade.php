@@ -240,10 +240,24 @@ chatInput.addEventListener('keypress', function(e) {
         })
         .then(res => res.json())
         .then(data => addMessage(data.reply, 'bot'))
-        .catch(err => {
-            console.error(err);
-            addMessage("Sorry, I can't respond right now.", 'bot');
-        });
+    
+        
+        .catch(async err => {  // make it async
+    console.error(err);
+
+    let errorMsg = "Sorry, I can't respond right now.";
+
+    // Try to extract JSON error if possible
+    if (err.json) {
+        try {
+            const data = await err.json();
+            if (data.reply) errorMsg = data.reply;
+        } catch {}
+    }
+
+    addMessage(errorMsg, 'bot');
+});
+
     }
 });
 
@@ -256,6 +270,7 @@ function addMessage(message, sender) {
 }
 
 </script>
+
 
 
 <script>
