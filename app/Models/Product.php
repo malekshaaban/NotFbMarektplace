@@ -12,7 +12,7 @@ class Product extends Model
     protected $fillable = [
         'user_id', 'name', 'description', 'price', 'category', 
         'in_stock', 'image', 'additional_images', 'tags', 
-        'rating', 'is_digital'
+         'is_digital'
     ];
 
     protected $casts = [

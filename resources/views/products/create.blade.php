@@ -1,3 +1,7 @@
+@extends('layouts.base')
+
+@section('main_content')
+
 
 
 
@@ -273,3 +277,4 @@
     </script>
 </body>
 </html>
+@endsection

@@ -17,6 +17,7 @@ return new class extends Migration
         $table->string('category')->nullable();   // NEW
         $table->boolean('in_stock')->default(true); // NEW
         $table->string('image')->nullable();       // NEW
+        $table->string('tags')->nullable();
         $table->boolean('is_digital')->default(false);
         $table->timestamps();
     });

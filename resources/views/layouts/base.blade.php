@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mix Group</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <style>
@@ -562,7 +564,7 @@
                     
                     // Restore desktop sidebar state
                     const isShrunk = localStorage.getItem(SIDEBAR_KEY) === 'true';
-                    if (isShrunk) {
+                    if (isShrunk) { 
                         sidebar.classList.add('shrunk');
                         mainWrapper.classList.add('sidebar-shrunk');
                     }

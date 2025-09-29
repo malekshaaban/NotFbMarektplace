@@ -10,6 +10,8 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->string('product_name');
+            $table->string('unit')->nullable();
             $table->integer('quantity')->default(1);
             $table->foreignId('order_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
