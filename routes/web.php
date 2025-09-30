@@ -10,7 +10,7 @@ use App\Http\Controllers\ChatController;
 
 
 Route::get('/', function () {
-    return view('dashboard');
+    return view('feed');
 });
 
 Route::get('/dashboard', function () {

@@ -168,13 +168,15 @@
         }
         
         .main-content {
-            flex: 1;
-            padding: 20px;
-            background: transparent;
-            position: relative;
-            overflow-y: auto;
-            min-height: calc(100vh - 200px);
-        }
+    flex: 1;
+    padding: 20px;
+    background: transparent;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden; /* Add this line */
+    min-height: calc(100vh - 200px);
+    max-width: 100%; /* Add this line */
+}
         
         /* Shrunk Sidebar */
         .sidebar.shrunk {
@@ -436,10 +438,12 @@
             
             <ul class="nav flex-column flex-grow-1">
                 <li class="nav-item">
-                    <a href="{{route('dashboard')}}" class="nav-link{{ Request::is('dashboard') ? ' active' : '' }}">
-                        <i class="bi {{ Request::is('dashboard') ? 'bi-house-door-fill' : 'bi-house-door' }} icon"></i>
-                        <span>Home</span>
-                    </a>
+                    <a href="{{ url('/') }}" 
+   class="nav-link{{ Request::is('/') ? ' active' : '' }}">
+    <i class="bi {{ Request::is('/') ? 'bi-house-door-fill' : 'bi-house-door' }} icon"></i>
+    <span>Home</span>
+</a>
+
                 </li>
                 <li class="nav-item">
      <a href="{{ route('products.index') }}" class="nav-link">

@@ -41,7 +41,7 @@
             <div>
                 <x-input-label for="search" :value="__('Search')" style="color: #cfe6dd; font-size: 13px;" />
                 <div class="field" style="background: #0b131c; border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; transition: border-color .2s, box-shadow .2s, background .2s;">
-                <x-text-input type="text" id="search" placeholder="Search products..." class="w-100" style="background: #0b131c; border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 12px; color: var(--text, #e6edf3); font: 14px/1.2 var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); min-width: 0; padding: 10px 12px; outline: 0; transition: border-color 0.2s, box-shadow 0.2s; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2) inset; -webkit-text-fill-color: var(--text, #e6edf3); -webkit-background-clip: text;" />                </div>
+                <x-text-input type="text" id="search" placeholder="Search products..."  style="background: #0b131c; border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 12px; color: var(--text, #e6edf3); font: 14px/1.2 var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); min-width: 0; padding: 10px 12px; outline: 0; transition: border-color 0.2s, box-shadow 0.2s; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2) inset; -webkit-text-fill-color: var(--text, #e6edf3); -webkit-background-clip: text;" />                </div>
             </div>
             <div>
                 <x-input-label for="category" :value="__('Category')" style="color: #cfe6dd; font-size: 13px;" />
@@ -71,8 +71,7 @@
 <!-- Products Container -->
 <div class="products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
     @foreach ($products as $product)
-        <div class="card" style="width: 280px; height: 420px; background: color-mix(in srgb, var(--card, #0f1720) 92%, black 8%); border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: var(--radius, 16px); box-shadow: var(--shadow, 0 12px 30px rgba(0,0,0,.35)); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.3s ease, transform 0.3s ease;">
-
+        <div class="card" style="width: 100%; max-width: 350px; min-height: 420px; background: color-mix(in srgb, var(--card, #0f1720) 92%, black 8%); border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: var(--radius, 16px); box-shadow: var(--shadow, 0 12px 30px rgba(0,0,0,.35)); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.3s ease, transform 0.3s ease;">
             <!-- Product Image -->
             <img 
                 src="{{ $product->image ? asset('images/' . $product->image) : asset('images/default-product.jpg') }}" 

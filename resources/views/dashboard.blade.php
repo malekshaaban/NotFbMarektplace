@@ -2,21 +2,16 @@
 
 @section('main_content')
 
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
-                </div>
+<div style="padding: 48px 24px;">
+    <div style="max-width: 80rem; margin: 0 auto;">
+        <div style="background: #1f2937; border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); overflow: hidden;">
+            <div style="padding: 1.5rem; color: #f9fafb;">
+                <h2 style="font-size: 1.25rem; font-weight: 600; color: #f3f4f6; margin-bottom: 1rem;">
+                    {{ __('Dashboard') }}
+                </h2>
+                <p>{{ __("You're logged in!") }}</p>
             </div>
         </div>
     </div>
-</x-app-layout>
+</div>
 @endsection
