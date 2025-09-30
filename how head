@@ -1,0 +1,1085 @@
+[33mcommit 9923f84e0a69398b2ef1113e8b0afddca6f060f4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32musers-home[m[33m)[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Tue Sep 30 01:40:14 2025 +0300
+
+    pre changing the main layout to adjust create and marketplace pages
+
+ app/Models/Product.php                             |   2 [32m+[m[31m-[m
+ .../2025_09_18_102622_create_products_table.php    |   1 [32m+[m
+ .../2025_09_18_102743_create_cart_items_table.php  |   2 [32m+[m
+ public/images/1759005236_pic1.webp                 | Bin [31m0[m -> [32m8166[m bytes
+ ...759005351_6792ca3cb7f61076215399289c16504c.webp | Bin [31m0[m -> [32m67128[m bytes
+ public/images/1759005769_pic1.webp                 | Bin [31m0[m -> [32m8166[m bytes
+ ...759163305_6792ca3cb7f61076215399289c16504c.webp | Bin [31m0[m -> [32m67128[m bytes
+ .../1759184186_Screenshot 2024-08-09 152617.png    | Bin [31m0[m -> [32m723092[m bytes
+ .../images/avatars/1759004271_68d8466fd1ff6.jpeg   | Bin [31m0[m -> [32m61874[m bytes
+ .../images/avatars/1759004412_68d846fc88fec.jpeg   | Bin [31m0[m -> [32m61874[m bytes
+ .../images/avatars/1759005700_68d84c04db57e.jpeg   | Bin [31m0[m -> [32m61874[m bytes
+ resources/css/products/create.css                  |  16 [32m++++++++[m
+ resources/js/products/create.js                    |  45 [32m+++++++++++++++++++++[m
+ resources/views/dashboard.blade.php                |   5 [32m+++[m
+ resources/views/layouts/base.blade.php             |   4 [32m+[m[31m-[m
+ resources/views/products/create.blade.php          |   5 [32m+++[m
+ vite.config.js                                     |   9 [32m++[m[31m---[m
+ 17 files changed, 82 insertions(+), 7 deletions(-)
+
+[33mcommit 76505b908ca9b3a5c8e0d26f822e3b3b3bdbfda0[m[33m ([m[1;31morigin/users-home[m[33m)[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Mon Sep 29 23:51:59 2025 +0300
+
+    edit and remove product
+
+ public/storage | 1 [32m+[m
+ 1 file changed, 1 insertion(+)
+
+[33mcommit 90d1710af58f864b682dd63fbc90d591099289ac[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Sun Sep 28 01:00:36 2025 +0300
+
+    edit and remove products DONE
+
+ app/Http/Controllers/ProductController.php         |  84 [32m++++++++++++++++[m
+ public/css/products.css                            |  87 [32m++++++++++++++++[m
+ ...758914451_Screenshot 2025-09-26 at 05.03.52.png | Bin [31m334048[m -> [32m0[m bytes
+ resources/views/products/edit.blade.php            | 109 [32m++++++++++++++++[m[31m-----[m
+ resources/views/products/product_show.blade.php    |  20 [32m+++[m[31m-[m
+ routes/web.php                                     |   4 [32m+[m
+ 6 files changed, 274 insertions(+), 30 deletions(-)
+
+[33mcommit 99923bd4c62ca349b6367c914bcec723391d8473[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 22:33:49 2025 +0300
+
+    standardizing migrations
+
+ .../2025_09_26_164228_create_sessions_table.php    |  22 [31m---------------------[m
+ .../G5aK4vSnXfdGmulQrJYZkQHmQvzmBSepvIowEhk4.webp  | Bin [31m0[m -> [32m10794[m bytes
+ .../PSF60tt4rBPVs4NtoywDWEPGdoRf3c4QgWslmrSF.webp  | Bin [31m0[m -> [32m8166[m bytes
+ .../Psntxq9vCecImh3wYybMdVqJ5wXEwAea3VMnNW76.webp  | Bin [31m0[m -> [32m67128[m bytes
+ .../RvT7U8str7kscdY4uEMuWQlEWqSKV3ChzgGXgEzl.webp  | Bin [31m0[m -> [32m8166[m bytes
+ .../URubrCw0CcXiVYuMenCCUUbnkjMfinjbuR7AMHA4.webp  | Bin [31m0[m -> [32m67128[m bytes
+ .../WwMz2EmAGqYiXNU9JbLod2j75wHJqa1TbHE7ar2s.webp  | Bin [31m0[m -> [32m67128[m bytes
+ .../XMxv16HL8ciY1DHxZ4sSHtA2H6RctXK7o4zaVJMp.webp  | Bin [31m0[m -> [32m67128[m bytes
+ .../rBuCdYzHF0DhXLYaFetOdd0UGxQbi5e3ZlQMgGB2.webp  | Bin [31m0[m -> [32m8166[m bytes
+ 9 files changed, 22 deletions(-)
+
+[33mcommit beb99a6e71b92d6d5726b167c53ef51ce7bc07dc[m
+Merge: 1be6ef8 503d826
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 22:30:55 2025 +0300
+
+    Merge branch 'social-feed' into users-home
+
+[33mcommit 503d82636810896d5346f284643c910c55675a16[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 22:24:10 2025 +0300
+
+    generates sessions-migration & finalizes migrations
+
+ .../2025_09_18_102622_create_products_table.php     |  2 [31m--[m
+ .../2025_09_18_102639_create_reactions_table.php    | 21 [31m---------------------[m
+ ... => 2025_09_27_192309_create_sessions_table.php} | 17 [32m+++++++++++++[m[31m----[m
+ 3 files changed, 13 insertions(+), 27 deletions(-)
+
+[33mcommit 1be6ef8f38ed77c2897b13434c9109baa673e509[m
+Merge: 177cbc8 e056140
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Sat Sep 27 22:12:57 2025 +0300
+
+    profile pictures functionnality fixed
+
+[33mcommit 177cbc8b5d47ee404af9ca32939860e916cf7321[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Sat Sep 27 22:11:15 2025 +0300
+
+    profile pictures functionnality
+
+ .gitignore                                             |   1 [31m-[m
+ app/Http/Controllers/Auth/RegisteredUserController.php |  14 [32m++++++++++++[m[31m--[m
+ app/Models/User.php                                    |  10 [32m++++++++++[m
+ public/images/avatars/1758999162_68d8327a53da4.jpg     | Bin [31m0[m -> [32m67477[m bytes
+ resources/views/profile/profile.blade.php              |   2 [32m+[m[31m-[m
+ storage/app/.gitignore                                 |   3 [32m+[m[31m--[m
+ storage/app/public/.gitignore                          |   2 [32m+[m[31m-[m
+ 7 files changed, 25 insertions(+), 7 deletions(-)
+
+[33mcommit e05614090ffce32811c9614b9f333c7bc3fc3522[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 22:02:25 2025 +0300
+
+    corrected mirations
+
+ .../2025_09_18_102622_create_products_table.php     |  2 [31m--[m
+ .../2025_09_18_102639_create_reactions_table.php    | 21 [31m---------------------[m
+ 2 files changed, 23 deletions(-)
+
+[33mcommit 3d458657ca8afe8dd7557cb5a44a4fb08ded5692[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 21:51:32 2025 +0300
+
+    imported migrations
+
+ .../0001_01_01_000000_create_users_table.php       | 37 [32m++++[m[31m------------------[m
+ .../2025_09_18_102614_create_posts_table.php       | 21 [32m++++[m[31m--------[m
+ .../2025_09_18_102622_create_products_table.php    | 29 [32m++++++++++[m[31m-------[m
+ .../2025_09_18_102631_create_comments_table.php    | 16 [32m++++[m[31m------[m
+ .../2025_09_18_102639_create_reactions_table.php   | 19 [32m++++[m[31m-------[m
+ .../2025_09_18_102715_create_followers_table.php   | 23 [32m++++++[m[31m--------[m
+ .../2025_09_18_102735_create_orders_table.php      | 18 [32m++++[m[31m-------[m
+ .../2025_09_18_102743_create_cart_items_table.php  | 22 [32m+++++++++++++[m
+ .../2025_09_18_102743_create_order_items_table.php | 27 [31m----------------[m
+ .../2025_09_26_164228_create_likes_table.php       | 22 [32m+++++++++++++[m
+ .../2025_09_26_164228_create_sessions_table.php    | 22 [32m+++++++++++++[m
+ ...hp => 2025_09_27_183533_create_cache_table.php} |  0
+ .../2025_09_27_183548_create_jobs_table.php        | 32 [32m+++++++++++++++++++[m
+ .../2025_09_27_183553_create_failed_jobs_table.php | 32 [32m+++++++++++++++++++[m
+ ...2025_09_27_183558_create_job_batches_table.php} | 22 [31m-------------[m
+ 15 files changed, 190 insertions(+), 152 deletions(-)
+
+[33mcommit 8e20d494d9450ad5a41ac36d3d67b3673959d31e[m
+Merge: f7773c5 f506fca
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 21:46:11 2025 +0300
+
+    Merge branch 'cart-ui' into users-home
+
+[33mcommit f7773c563f01d648de87787c6a9047f9de634e39[m
+Merge: dc74d35 164fe3d
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 21:46:02 2025 +0300
+
+    pulled changes
+
+[33mcommit 164fe3db529bab583c42d8037588afb84783a9c0[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Sat Sep 27 21:39:45 2025 +0300
+
+    bio fixed
+
+ .../Controllers/Auth/RegisteredUserController.php  |  9 [32m++++++[m
+ app/Models/User.php                                |  2 [32m++[m
+ ...3_192546_add_extra_fields_to_products_table.php | 34 [31m----------------------[m
+ package-lock.json                                  |  2 [32m+[m[31m-[m
+ 4 files changed, 12 insertions(+), 35 deletions(-)
+
+[33mcommit f506fca118645fb5db3d2d163ab71f7a8b7ee122[m
+Merge: 75815eb dc74d35
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 21:36:44 2025 +0300
+
+    merged and created jobs,cache migrations
+
+[33mcommit 75815eb317b76579aa92ebabc4a9d776afce283e[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 20:17:14 2025 +0300
+
+    front dependencies
+
+ package-lock.json | 15 [31m---------------[m
+ 1 file changed, 15 deletions(-)
+
+[33mcommit dc74d35cef504a8764f201f0d7a3f4906767135b[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 20:07:34 2025 +0300
+
+    put my local db name 'socialcommerce' in .env.example
+
+ .env.example | 4 [32m++[m[31m--[m
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+[33mcommit 6826aa0dbf4d5db930a8d50ef912997ec479b6f8[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Sat Sep 27 20:06:37 2025 +0300
+
+    folder name from products to cart
+
+ resources/views/{products => cart}/index.blade.php | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[33mcommit 667bcd2c2da6b5e0b3ae40f9d7b9badd4ff66861[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Sat Sep 27 20:05:59 2025 +0300
+
+    add product + marketplace with profile
+
+ .env.example                                       |   2 [32m+[m[31m-[m
+ app/Http/Controllers/ChatController.php            |  55 [32m+[m[31m--[m
+ app/Http/Controllers/ProductController.php         |  88 [32m+++[m[31m--[m
+ .../2025_09_18_102622_create_products_table.php    |   3 [32m+[m[31m-[m
+ package-lock.json                                  |   2 [32m+[m[31m-[m
+ public/css/feed.css                                | 286 [32m++++++++++++++[m
+ public/images/1758905832_cat.jpg                   | Bin [31m0[m -> [32m24516[m bytes
+ public/images/1758912664_cat.jpg                   | Bin [31m0[m -> [32m24516[m bytes
+ ...758913267_Screenshot 2025-09-25 at 13.03.31.png | Bin [31m0[m -> [32m273592[m bytes
+ ...758914451_Screenshot 2025-09-26 at 05.03.52.png | Bin [31m0[m -> [32m334048[m bytes
+ ...758980037_Screenshot 2025-09-24 at 14.24.04.png | Bin [31m0[m -> [32m111836[m bytes
+ public/images/1758980339_cat.jpg                   | Bin [31m0[m -> [32m24516[m bytes
+ resources/views/feed.blade.php                     | 139 [32m+++++++[m
+ resources/views/layouts/base.blade.php             |  20 [32m+[m[31m-[m
+ resources/views/products/index.blade.php           | 438 [32m++++++++[m[31m-------------[m
+ resources/views/products/product_show.blade.php    |   9 [32m+[m[31m-[m
+ routes/web.php                                     |  30 [32m+[m[31m-[m
+ 17 files changed, 730 insertions(+), 342 deletions(-)
+
+[33mcommit b7e7542b5d4bf6132c2467030a93fb41d5eb6ab7[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Sat Sep 27 19:30:11 2025 +0300
+
+    modified
+
+ app/Http/Controllers/ChatController.php  | 55 [32m+++++++++++++++++++[m[31m-------------[m
+ resources/views/products/index.blade.php | 23 [32m++++++++++[m[31m---[m
+ 2 files changed, 52 insertions(+), 26 deletions(-)
+
+[33mcommit e182a9187f0260f8ffa7fb55f56b3d3c5a0468db[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Sat Sep 27 18:19:59 2025 +0300
+
+    restore remaining changes
+
+ .env.example                               |   2 [32m+[m[31m-[m
+ app/Http/Controllers/ProductController.php |  55 [32m+++[m[31m-[m
+ resources/views/products/index.blade.php   | 412 [32m++++++++++[m[31m-------------------[m
+ routes/web.php                             |  21 [32m+[m[31m-[m
+ 4 files changed, 204 insertions(+), 286 deletions(-)
+
+[33mcommit 70c089e2158d4d58d5944e483e89f4ca1d2d6ebb[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Sat Sep 27 18:18:50 2025 +0300
+
+    layout connected
+
+ ...3_192546_add_extra_fields_to_products_table.php |  34 [32m+++[m
+ public/css/feed.css                                | 286 [32m+++++++++++++++++++++[m
+ ...758980037_Screenshot 2025-09-24 at 14.24.04.png | Bin [31m0[m -> [32m111836[m bytes
+ public/images/1758980339_cat.jpg                   | Bin [31m0[m -> [32m24516[m bytes
+ resources/views/feed.blade.php                     | 139 [32m++++++++++[m
+ 5 files changed, 459 insertions(+)
+
+[33mcommit 7ee3604f63caffb6ee9b00f6c0d16add13cd1e7b[m
+Merge: 02ba5ae b6cced4
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Fri Sep 26 22:57:10 2025 +0300
+
+    profile and products connected
+
+[33mcommit 6719f6b1eb13ca172f5a96e222cd344118713eac[m
+Merge: 9a93d65 3707ed7
+Author: malek <malekshaaban2004@gmail.com>
+Date:   Fri Sep 26 22:47:29 2025 +0300
+
+    merged cart-orders into cart-ui
+
+[33mcommit 9a93d65e8eb7ae1ffd9c48df1a956c50d5cda035[m
+Author: malek <malekshaaban2004@gmail.com>
+Date:   Fri Sep 26 21:34:34 2025 +0300
+
+    I fixed the css and the Js to be called using vite , added it them to vite , fix some errors in cart_UI.js and added routs for testing
+
+ package-lock.json                        | 1447 [32m++[m[31m----------------------------[m
+ package.json                             |    8 [32m+[m[31m-[m
+ postcss.config.js                        |   10 [32m+[m[31m-[m
+ public/css/auth.css                      |  318 [32m+++++++[m
+ public/js/auth.js                        |   37 [32m+[m
+ resources/js/cart_UI.js                  |   11 [31m-[m
+ resources/views/auth.blade.php           |   96 [32m++[m
+ resources/views/auth/auth.blade.php      |    0
+ resources/views/products/index.blade.php |    6 [32m+[m[31m-[m
+ routes/web.php                           |   11 [32m+[m
+ vite.config.js                           |    3 [32m+[m[31m-[m
+ 11 files changed, 574 insertions(+), 1373 deletions(-)
+
+[33mcommit 44756bc8853d58b46f1ae238dae90481b301a057[m
+Merge: 02ba5ae cd47cc4
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Fri Sep 26 21:20:46 2025 +0300
+
+    Merge branch 'product_upload' into users-home
+
+[33mcommit 02ba5aea11a95bdc0c5e5d1f6f48148201b22a39[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Fri Sep 26 21:02:18 2025 +0300
+
+    profile test
+
+ .../profile/partials/delete-user-form.blade.php    |   2 [32m+[m[31m-[m
+ .../partials/update-password-form.blade.php        |   6 [32m+[m[31m-[m
+ .../partials/update-profile-picture-form.blade.php |  92 [32m+++++[m[31m-[m
+ resources/views/profile/profile.blade.php          | 330 [32m++++++++++++++++[m[31m-----[m
+ 4 files changed, 337 insertions(+), 93 deletions(-)
+
+[33mcommit cd47cc4e594d332ea960a1590b5197bfaf3ed4f0[m[33m ([m[1;32mProduct_upload[m[33m)[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Fri Sep 26 20:12:06 2025 +0300
+
+    jobs + cache migrations
+
+ .../2025_09_18_102622_create_products_table.php    | 28 [32m++++++[m[31m-----[m
+ ...3_192546_add_extra_fields_to_products_table.php | 34 [31m-------------[m
+ .../2025_09_26_171058_create_cache_table.php       | 57 [32m++++++++++++++++++++++[m
+ .../2025_09_26_171123_create_jobs_table.php        | 27 [32m++++++++++[m
+ 4 files changed, 100 insertions(+), 46 deletions(-)
+
+[33mcommit 21cfd4a5af995a0fc9da7aa59c71637bdb64c57e[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Fri Sep 26 20:11:51 2025 +0300
+
+    cache + jobs migrations
+
+ .gitignore                                         |  1 [32m+[m
+ .../2025_09_18_102622_create_products_table.php    | 35 [32m+++++++++++++[m[31m---------[m
+ 2 files changed, 22 insertions(+), 14 deletions(-)
+
+[33mcommit b6cced44842d2aea6049f70dcffdebdac5527c32[m[33m ([m[1;31morigin/Product_upload[m[33m)[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Fri Sep 26 20:00:03 2025 +0300
+
+    Fix product image
+
+ app/Http/Controllers/ProductController.php      |  18 [32m++++[m[31m-[m
+ public/images/1758905832_cat.jpg                | Bin [31m0[m -> [32m24516[m bytes
+ public/images/default-product.jpg               | Bin
+ resources/views/products/index.blade.php        |  91 [32m++++++++++++[m[31m------------[m
+ resources/views/products/product_show.blade.php |   9 [32m++[m[31m-[m
+ storage/app/.gitignore                          |   0
+ storage/app/private/.gitignore                  |   0
+ storage/app/public/.gitignore                   |   0
+ storage/framework/.gitignore                    |   0
+ storage/framework/cache/.gitignore              |   0
+ storage/framework/cache/data/.gitignore         |   0
+ storage/framework/sessions/.gitignore           |   0
+ storage/framework/testing/.gitignore            |   0
+ storage/framework/views/.gitignore              |   0
+ storage/logs/.gitignore                         |   0
+ 15 files changed, 67 insertions(+), 51 deletions(-)
+
+[33mcommit 962ef644604ed3ac47b432d371fcd75e15d560dd[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Fri Sep 26 19:53:25 2025 +0300
+
+    added sessions table to migrations
+
+ .../2025_09_26_164228_create_sessions_table.php    | 22 [32m++++++++++++++++++++++[m
+ 1 file changed, 22 insertions(+)
+
+[33mcommit 475797153467b23307a80dc8fbe111ecc1ebffb8[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Fri Sep 26 19:45:24 2025 +0300
+
+    Final Database Migration
+
+ .../0001_01_01_000000_create_users_table.php       | 37 [32m++++[m[31m------------------[m
+ .../2025_09_18_102614_create_posts_table.php       | 21 [32m++++[m[31m--------[m
+ .../2025_09_18_102622_create_products_table.php    | 19 [32m+++++[m[31m------[m
+ .../2025_09_18_102631_create_comments_table.php    | 16 [32m++++[m[31m------[m
+ .../2025_09_18_102639_create_reactions_table.php   | 19 [32m++++[m[31m-------[m
+ .../2025_09_18_102715_create_followers_table.php   | 23 [32m++++++[m[31m--------[m
+ .../2025_09_18_102735_create_orders_table.php      | 18 [32m++++[m[31m-------[m
+ .../2025_09_18_102743_create_cart_items_table.php  | 22 [32m+++++++++++++[m
+ .../2025_09_18_102743_create_order_items_table.php | 27 [31m----------------[m
+ ..._add_bio_and_profile_picture_to_users_table.php | 30 [31m------------------[m
+ ...25_09_25_175524_add_username_to_users_table.php | 28 [31m----------------[m
+ ...25_09_25_182245_add_username_to_users_table.php | 23 [31m--------------[m
+ .../2025_09_26_164228_create_likes_table.php       | 22 [32m+++++++++++++[m
+ 13 files changed, 95 insertions(+), 210 deletions(-)
+
+[33mcommit 4837e24ec550f621a16eed09bbbed8ef6e78fb64[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 20:56:23 2025 +0300
+
+    created migration
+
+ ...25_09_25_175524_add_username_to_users_table.php | 28 [32m++++++++++++++++++++++[m
+ 1 file changed, 28 insertions(+)
+
+[33mcommit e97af395ab7ad1ec2cd0a2cd0458be62d7da4ae8[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 20:54:35 2025 +0300
+
+    pre-migration commit
+
+ resources/css/profile.css                 | 106 [32m++++++++++[m
+ resources/js/profile.js                   |   0
+ resources/views/profile/profile.blade.php | 328 [32m+++++++[m[31m-----------------------[m
+ 3 files changed, 178 insertions(+), 256 deletions(-)
+
+[33mcommit 96f906f58368c10d2fb2f18dcbe5733899476f4f[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Fri Sep 26 18:40:46 2025 +0300
+
+    backend logic for username
+
+ app/Http/Controllers/Auth/RegisteredUserController.php | 2 [32m++[m
+ app/Models/User.php                                    | 1 [32m+[m
+ 2 files changed, 3 insertions(+)
+
+[33mcommit 6fc50bc4d1795e39bd08892af2a55c5f5f8cd8dc[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Fri Sep 26 18:17:05 2025 +0300
+
+    restoring login and register pages
+
+ package-lock.json                       |  24 [32m++++[m
+ package.json                            |   1 [32m+[m
+ postcss.config.js                       |   2 [32m+[m[31m-[m
+ resources/views/auth/login.blade.php    | 136 [32m+++++++++++++++[m[31m-------[m
+ resources/views/auth/register.blade.php | 196 [32m+++++++++++++++++++++++++[m[31m-------[m
+ tailwind.config.js                      |  14 [32m+[m[31m--[m
+ 6 files changed, 286 insertions(+), 87 deletions(-)
+
+[33mcommit bb58c961104e681f80f62edd88c62ae6bf177029[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Fri Sep 26 17:15:31 2025 +0300
+
+    adding files
+
+ package-lock.json | 1529 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-[m
+ package.json      |    8 [32m+[m[31m-[m
+ postcss.config.js |    2 [32m+[m[31m-[m
+ 3 files changed, 1511 insertions(+), 28 deletions(-)
+
+[33mcommit 32ad44b64d17d3fed67dbf69a98b654a0322d665[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Fri Sep 26 17:06:43 2025 +0300
+
+    restore deleted files
+
+ ..._add_bio_and_profile_picture_to_users_table.php |  30 [32m++[m
+ resources/css/login.css                            | 173 [32m+++++++[m
+ resources/css/register.css                         | 152 [32m++++++[m
+ resources/js/login.js                              |  14 [32m+[m
+ resources/js/register.js                           |  42 [32m++[m
+ resources/views/components/footer.blade.php        |  16 [32m+[m
+ resources/views/layouts/app.blade.php              |   4 [32m+[m[31m-[m
+ resources/views/layouts/base.blade.php             | 574 [32m+++++++++++++++++++++[m
+ resources/views/layouts/guest.blade.php            |   4 [32m+[m[31m-[m
+ resources/views/layouts/navigation.blade.php       | 125 [32m+[m[31m----[m
+ resources/views/profile/edit.blade.php             | 302 [32m++++++++++[m[31m-[m
+ .../profile/partials/delete-user-form.blade.php    |   2 [32m+[m[31m-[m
+ resources/views/profile/partials/show.blade.php    | 281 [32m++++++++++[m
+ .../partials/update-password-form.blade.php        |   6 [32m+[m[31m-[m
+ .../update-profile-information-form.blade.php      |  22 [32m+[m[31m-[m
+ .../partials/update-profile-picture-form.blade.php |  35 [32m++[m
+ 16 files changed, 1645 insertions(+), 137 deletions(-)
+
+[33mcommit fdfa9da4e86a48b79d2dda6f935452f5ac50ce7e[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 19:50:42 2025 +0300
+
+    Imported latest updates
+
+ resources/views/profile/profile.blade.php | 366 [32m++++++++++++++++++++++++++++++[m
+ vite.config.js                            |   6 [32m+[m[31m-[m
+ 2 files changed, 371 insertions(+), 1 deletion(-)
+
+[33mcommit cd7be69ee68ba4084b2aa1b96e8854f051e2f0bf[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Fri Sep 26 16:31:41 2025 +0300
+
+    Revert "add username"
+    
+    This reverts commit 4d875fe5efe16749f33452ef6e53cd3dc3575194, reversing
+    changes made to b65d5806ed15f0442bff111613cfd077064d8631.
+
+ .../Controllers/Auth/RegisteredUserController.php  |   47 [32m+[m[31m-[m
+ app/Http/Controllers/ProfileController.php         |   60 [32m+[m[31m-[m
+ app/Models/User.php                                |    4 [32m+[m[31m-[m
+ app/Providers/AppServiceProvider.php               |   21 [32m+[m[31m-[m
+ composer.json                                      |    1 [31m-[m
+ composer.lock                                      |   63 [32m+[m[31m-[m
+ ..._add_bio_and_profile_picture_to_users_table.php |   30 [31m-[m
+ package-lock.json                                  | 3451 [32m+++++++++[m[31m-----------[m
+ package.json                                       |    9 [32m+[m[31m-[m
+ resources/css/login.css                            |  173 [31m-[m
+ resources/css/register.css                         |  152 [31m-[m
+ resources/js/login.js                              |   14 [31m-[m
+ resources/js/register.js                           |   42 [31m-[m
+ resources/views/auth/login.blade.php               |  136 [32m+[m[31m-[m
+ resources/views/auth/register.blade.php            |  196 [32m+[m[31m-[m
+ resources/views/components/footer.blade.php        |   16 [31m-[m
+ resources/views/dashboard.blade.php                |   12 [32m+[m[31m-[m
+ resources/views/layouts/app.blade.php              |    4 [32m+[m[31m-[m
+ resources/views/layouts/base.blade.php             |  574 [31m----[m
+ resources/views/layouts/guest.blade.php            |    4 [32m+[m[31m-[m
+ resources/views/layouts/navigation.blade.php       |  125 [32m+[m[31m-[m
+ resources/views/profile/edit.blade.php             |  302 [32m+[m[31m-[m
+ .../profile/partials/delete-user-form.blade.php    |    2 [32m+[m[31m-[m
+ resources/views/profile/partials/show.blade.php    |  281 [31m--[m
+ .../partials/update-password-form.blade.php        |    6 [32m+[m[31m-[m
+ .../update-profile-information-form.blade.php      |   22 [32m+[m[31m-[m
+ .../partials/update-profile-picture-form.blade.php |   35 [31m-[m
+ resources/views/profile/profile.blade.php          |  366 [31m---[m
+ routes/auth.php                                    |   43 [32m+[m[31m-[m
+ routes/web.php                                     |   29 [32m+[m[31m-[m
+ vite.config.js                                     |    6 [32m+[m[31m-[m
+ 31 files changed, 1854 insertions(+), 4372 deletions(-)
+
+[33mcommit c4cfc8ed270a1d40a5c573f031ad2da80ea25675[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Fri Sep 26 05:01:21 2025 +0300
+
+    ESMA Products done
+
+ app/Http/Controllers/ProductController.php      |  96 [32m++++++[m[31m--[m
+ app/Models/Product.php                          |   6 [32m+[m
+ public/images/default-product.jpg               | Bin [31m0[m -> [32m11152[m bytes
+ resources/views/products/create.blade.php       |  14 [32m+[m[31m-[m
+ resources/views/products/index.blade.php        | 308 [32m++++++++++++++++[m[31m--------[m
+ resources/views/products/product_show.blade.php |  54 [32m++[m[31m---[m
+ routes/web.php                                  |  15 [32m+[m[31m-[m
+ 7 files changed, 320 insertions(+), 173 deletions(-)
+
+[33mcommit 6e59325d03edb825c76a10e6594475eed4b41249[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 23:18:26 2025 +0300
+
+    Reapply "adding username to users table"
+    
+    This reverts commit aad683201543fae35104c802a52124a3b45f2b3e.
+
+ ...25_09_25_175402_add_username_to_users_table.php | 23 [31m----------------------[m
+ ...25_09_25_182245_add_username_to_users_table.php | 23 [32m++++++++++++++++++++++[m
+ 2 files changed, 23 insertions(+), 23 deletions(-)
+
+[33mcommit f848f2eb075b5ce0260696d93130f3cbd77e2271[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 23:18:25 2025 +0300
+
+    Reapply "add username"
+    
+    This reverts commit 09b790288b304340d304140bf9a14c98ad08b53a.
+
+ .../Controllers/Auth/RegisteredUserController.php  |   47 [32m+[m[31m-[m
+ app/Http/Controllers/ProfileController.php         |   60 [32m+[m[31m-[m
+ app/Models/User.php                                |    4 [32m+[m[31m-[m
+ app/Providers/AppServiceProvider.php               |   21 [32m+[m[31m-[m
+ composer.json                                      |    1 [32m+[m
+ composer.lock                                      |   63 [32m+[m[31m-[m
+ ..._add_bio_and_profile_picture_to_users_table.php |   30 [32m+[m
+ package-lock.json                                  | 3443 [32m+++++++++++[m[31m---------[m
+ package.json                                       |    9 [32m+[m[31m-[m
+ resources/css/login.css                            |  173 [32m+[m
+ resources/css/register.css                         |  152 [32m+[m
+ resources/js/login.js                              |   14 [32m+[m
+ resources/js/register.js                           |   42 [32m+[m
+ resources/views/auth/login.blade.php               |  136 [32m+[m[31m-[m
+ resources/views/auth/register.blade.php            |  196 [32m+[m[31m-[m
+ resources/views/components/footer.blade.php        |   16 [32m+[m
+ resources/views/dashboard.blade.php                |   12 [32m+[m[31m-[m
+ resources/views/layouts/app.blade.php              |    4 [32m+[m[31m-[m
+ resources/views/layouts/base.blade.php             |  574 [32m++++[m
+ resources/views/layouts/guest.blade.php            |    4 [32m+[m[31m-[m
+ resources/views/layouts/navigation.blade.php       |  125 [32m+[m[31m-[m
+ resources/views/profile/edit.blade.php             |  302 [32m+[m[31m-[m
+ .../profile/partials/delete-user-form.blade.php    |    2 [32m+[m[31m-[m
+ resources/views/profile/partials/show.blade.php    |  281 [32m++[m
+ .../partials/update-password-form.blade.php        |    6 [32m+[m[31m-[m
+ .../update-profile-information-form.blade.php      |   22 [32m+[m[31m-[m
+ .../partials/update-profile-picture-form.blade.php |   35 [32m+[m
+ resources/views/profile/profile.blade.php          |  366 [32m+++[m
+ routes/auth.php                                    |   43 [32m+[m[31m-[m
+ routes/web.php                                     |   29 [32m+[m[31m-[m
+ vite.config.js                                     |    6 [32m+[m[31m-[m
+ 31 files changed, 4368 insertions(+), 1850 deletions(-)
+
+[33mcommit 09b790288b304340d304140bf9a14c98ad08b53a[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 23:11:14 2025 +0300
+
+    Revert "add username"
+    
+    This reverts commit 4d875fe5efe16749f33452ef6e53cd3dc3575194, reversing
+    changes made to b65d5806ed15f0442bff111613cfd077064d8631.
+
+ .../Controllers/Auth/RegisteredUserController.php  |   47 [32m+[m[31m-[m
+ app/Http/Controllers/ProfileController.php         |   60 [32m+[m[31m-[m
+ app/Models/User.php                                |    4 [32m+[m[31m-[m
+ app/Providers/AppServiceProvider.php               |   21 [32m+[m[31m-[m
+ composer.json                                      |    1 [31m-[m
+ composer.lock                                      |   63 [32m+[m[31m-[m
+ ..._add_bio_and_profile_picture_to_users_table.php |   30 [31m-[m
+ package-lock.json                                  | 3451 [32m+++++++++[m[31m-----------[m
+ package.json                                       |    9 [32m+[m[31m-[m
+ resources/css/login.css                            |  173 [31m-[m
+ resources/css/register.css                         |  152 [31m-[m
+ resources/js/login.js                              |   14 [31m-[m
+ resources/js/register.js                           |   42 [31m-[m
+ resources/views/auth/login.blade.php               |  136 [32m+[m[31m-[m
+ resources/views/auth/register.blade.php            |  196 [32m+[m[31m-[m
+ resources/views/components/footer.blade.php        |   16 [31m-[m
+ resources/views/dashboard.blade.php                |   12 [32m+[m[31m-[m
+ resources/views/layouts/app.blade.php              |    4 [32m+[m[31m-[m
+ resources/views/layouts/base.blade.php             |  574 [31m----[m
+ resources/views/layouts/guest.blade.php            |    4 [32m+[m[31m-[m
+ resources/views/layouts/navigation.blade.php       |  125 [32m+[m[31m-[m
+ resources/views/profile/edit.blade.php             |  302 [32m+[m[31m-[m
+ .../profile/partials/delete-user-form.blade.php    |    2 [32m+[m[31m-[m
+ resources/views/profile/partials/show.blade.php    |  281 [31m--[m
+ .../partials/update-password-form.blade.php        |    6 [32m+[m[31m-[m
+ .../update-profile-information-form.blade.php      |   22 [32m+[m[31m-[m
+ .../partials/update-profile-picture-form.blade.php |   35 [31m-[m
+ resources/views/profile/profile.blade.php          |  366 [31m---[m
+ routes/auth.php                                    |   43 [32m+[m[31m-[m
+ routes/web.php                                     |   29 [32m+[m[31m-[m
+ vite.config.js                                     |    6 [32m+[m[31m-[m
+ 31 files changed, 1854 insertions(+), 4372 deletions(-)
+
+[33mcommit aad683201543fae35104c802a52124a3b45f2b3e[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 23:10:33 2025 +0300
+
+    Revert "adding username to users table"
+    
+    This reverts commit b65d5806ed15f0442bff111613cfd077064d8631.
+
+ ...25_09_25_175402_add_username_to_users_table.php | 23 [32m++++++++++++++++++++++[m
+ ...25_09_25_182245_add_username_to_users_table.php | 23 [31m----------------------[m
+ 2 files changed, 23 insertions(+), 23 deletions(-)
+
+[33mcommit 4d875fe5efe16749f33452ef6e53cd3dc3575194[m
+Merge: b65d580 09ef51d
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 21:28:29 2025 +0300
+
+    add username
+
+[33mcommit b65d5806ed15f0442bff111613cfd077064d8631[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 21:24:33 2025 +0300
+
+    adding username to users table
+
+ ...25_09_25_175402_add_username_to_users_table.php | 23 [31m----------------------[m
+ ...25_09_25_182245_add_username_to_users_table.php | 23 [32m++++++++++++++++++++++[m
+ 2 files changed, 23 insertions(+), 23 deletions(-)
+
+[33mcommit f25a114dc8b9f1f8508e1daeb3743a8f0d91c86d[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 21:01:32 2025 +0300
+
+    add username in users table
+
+ ...25_09_25_175402_add_username_to_users_table.php |   23 [32m+[m
+ package-lock.json                                  | 1536 [32m+[m[31m-------------------[m
+ 2 files changed, 51 insertions(+), 1508 deletions(-)
+
+[33mcommit 09ef51d87517a09208e2bae569a5533a063f2c92[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 19:50:42 2025 +0300
+
+    Imported latest updates
+
+ resources/views/profile/profile.blade.php | 563 [32m+++++++++++++++++[m[31m-------------[m
+ vite.config.js                            |   6 [32m+[m[31m-[m
+ 2 files changed, 329 insertions(+), 240 deletions(-)
+
+[33mcommit c927fea88a35902e4db2a33e56787a02bd323324[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 17:12:28 2025 +0300
+
+    Register + Login (mandatory + fields)
+
+ .../Controllers/Auth/RegisteredUserController.php  | 47 [32m++++++[m[31m-------[m
+ app/Providers/AppServiceProvider.php               | 21 [32m++[m[31m----[m
+ package-lock.json                                  |  2 [32m+[m[31m-[m
+ resources/js/register.js                           | 76 [32m+++++++++++[m[31m-----------[m
+ resources/views/auth/register.blade.php            |  2 [32m+[m[31m-[m
+ routes/web.php                                     |  7 [32m+[m[31m-[m
+ 6 files changed, 73 insertions(+), 82 deletions(-)
+
+[33mcommit 3707ed7c16434b46482ce270784ee422b1715c63[m[33m ([m[1;31morigin/cart-orders[m[33m)[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 15:03:47 2025 +0300
+
+    orderitems model and fixing some issues
+
+ app/Http/Controllers/OrderController.php |  9 [32m++++[m[31m--[m
+ app/Models/OrderItem.php                 | 51 [32m++++++++++++++++++++++++++++++++[m
+ routes/web.php                           |  4 [32m+[m[31m--[m
+ 3 files changed, 60 insertions(+), 4 deletions(-)
+
+[33mcommit 2d22d01a18db4a903fa2049c1bce392dd7c63970[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Thu Sep 25 14:48:45 2025 +0300
+
+    cart-orders controllers and order model
+
+ app/Http/Controllers/CartController.php  | 75 [32m++++++++++++++++++++++++++[m
+ app/Http/Controllers/OrderController.php | 92 [32m++++++++++++++++++++++++++++++++[m
+ app/Models/Order.php                     | 44 [32m+++++++++++++++[m
+ routes/web.php                           | 20 [32m+++++++[m
+ 4 files changed, 231 insertions(+)
+
+[33mcommit f3950ed59324083e9090f0c22a2c295e08f3d24d[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 11:54:21 2025 +0300
+
+    login and register views 1st draft
+
+ resources/css/login.css                    | 173 [32m+++++++++++++++++++++++++[m
+ resources/css/register.css                 | 152 [32m++++++++++++++++++++++[m
+ resources/js/login.js                      |  14 [32m+++[m
+ resources/js/register.js                   |  42 [32m+++++++[m
+ resources/views/auth/login.blade.php       | 136 [32m++++++++++++++[m[31m------[m
+ resources/views/auth/register.blade.php    | 196 [32m+++++++++++++++++++++++[m[31m------[m
+ resources/views/profile/register.blade.php | 166 [31m------------------------[m
+ 7 files changed, 634 insertions(+), 245 deletions(-)
+
+[33mcommit f9731926e7b1b67000638871d5b34d8764b3572c[m[33m ([m[1;32musers-profile-and-main-layout[m[33m)[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 11:07:32 2025 +0300
+
+    profile + main layout
+
+ resources/views/layouts/base.blade.php             |   2 [32m+[m[31m-[m
+ resources/views/layouts/navigation.blade.php       |  44 [32m++[m[31m--[m
+ resources/views/profile/edit.blade.php             | 283 [32m+++++++++++++++++++++[m
+ resources/views/profile/index.blade.php            |  41 [31m---[m
+ resources/views/profile/partials/edit.blade.php    | 170 [31m-------------[m
+ .../views/profile/{partials => }/profile.blade.php |   0
+ resources/views/profile/register.blade.php         | 166 [32m++++++++++++[m
+ routes/web.php                                     |   1 [32m+[m
+ 8 files changed, 477 insertions(+), 230 deletions(-)
+
+[33mcommit d550e3dd1411b48710734aaa71be77abfa4308db[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 25 09:40:44 2025 +0300
+
+    Profile Controller, edit and show views
+
+ app/Http/Controllers/ProfileController.php         |  98 [32m+++++++[m
+ app/Http/Controllers/SettingsController.php        |  83 [31m------[m
+ .../views/{settings => profile}/index.blade.php    |   0
+ .../partials/delete-user-form.blade.php            |   0
+ resources/views/profile/partials/edit.blade.php    | 170 [32m+++++++++++++[m
+ resources/views/profile/partials/profile.blade.php | 281 [32m+++++++++++++++++++++[m
+ resources/views/profile/partials/show.blade.php    | 281 [32m+++++++++++++++++++++[m
+ .../partials/update-password-form.blade.php        |   0
+ .../update-profile-information-form.blade.php      |   0
+ .../partials/update-profile-picture-form.blade.php |   0
+ routes/web.php                                     |  21 [32m+[m[31m-[m
+ 11 files changed, 843 insertions(+), 91 deletions(-)
+
+[33mcommit fbf4ba3528b114be2eaa61e4f8676c3dd5c58b6a[m
+Author: esmaa2 <167334847+esmaa2@users.noreply.github.com>
+Date:   Wed Sep 24 01:06:12 2025 +0300
+
+     ESMA CHAT DONE
+
+ app/Http/Controllers/ChatController.php            |  83 [32m+++++++++++[m
+ app/Http/Controllers/ProductController.php         |  77 [32m++++++++++[m
+ app/Models/Product.php                             |  23 [32m+++[m
+ ...3_192546_add_extra_fields_to_products_table.php |  34 [32m+++++[m
+ resources/views/products/create.blade.php          |  18 [32m++[m[31m-[m
+ resources/views/products/index.blade.php           | 163 [32m+++++++++++++++++++++[m
+ routes/web.php                                     |  21 [32m++[m[31m-[m
+ 7 files changed, 411 insertions(+), 8 deletions(-)
+
+[33mcommit 7bdbd51cfc70fb1e907e3fcf92e54f3faff57487[m[33m ([m[1;31morigin/users-profile-and-main-layout[m[33m)[m
+Author: Ali Faris Taha Taha <65131351+justacoder120@users.noreply.github.com>
+Date:   Tue Sep 23 21:36:03 2025 +0300
+
+    few edits
+
+ package-lock.json                                  |  2 [32m+[m[31m-[m
+ resources/views/layouts/base.blade.php             |  2 [32m+[m[31m-[m
+ .../settings/partials/delete-user-form.blade.php   |  2 [32m+[m[31m-[m
+ .../partials/update-profile-picture-form.blade.php | 35 [32m++++++++++++++++++++++[m
+ 4 files changed, 38 insertions(+), 3 deletions(-)
+
+[33mcommit 760bbec2a52dc6d4a78ccddd6438a1e6f7cd1977[m
+Author: Ali Faris Taha Taha <65131351+justacoder120@users.noreply.github.com>
+Date:   Tue Sep 23 21:19:35 2025 +0300
+
+    feat: implement user settings management with profile update, picture upload, and account deletion
+
+ ...rofileController.php => SettingsController.php} | 31 [32m+++++++[m[31m-[m
+ app/Models/User.php                                |  4 [32m+[m[31m-[m
+ ..._add_bio_and_profile_picture_to_users_table.php | 30 [32m+++++++[m
+ resources/views/layouts/navigation.blade.php       | 91 [32m++[m[31m--------------------[m
+ .../edit.blade.php => settings/index.blade.php}    | 16 [32m++[m[31m--[m
+ .../partials/delete-user-form.blade.php            |  0
+ .../partials/update-password-form.blade.php        |  0
+ .../update-profile-information-form.blade.php      | 14 [32m+++[m[31m-[m
+ routes/web.php                                     | 11 [32m+[m[31m--[m
+ 9 files changed, 94 insertions(+), 103 deletions(-)
+
+[33mcommit 2e7aeb91cf4cbccddb4de6dff9f07407e934520b[m
+Author: subhi <somoshia@gmail.com>
+Date:   Tue Sep 23 19:45:58 2025 +0300
+
+    add cart UI
+
+ resources/views/products/index.blade.php | 4 [32m++[m[31m--[m
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+[33mcommit 8dd6a6b65aeb68553dbab7d4820eb3fa6bfc6d8b[m
+Author: Mac <mac@Macs-MacBook-Air.local>
+Date:   Tue Sep 23 19:40:36 2025 +0300
+
+    add cart UI
+
+ resources/css/cart.css                   | 656 [32m+++++++++++++++++++++++++++++++[m
+ resources/js/cart_UI.js                  | 397 [32m+++++++++++++++++++[m
+ resources/views/products/index.blade.php | 144 [32m+++++++[m
+ 3 files changed, 1197 insertions(+)
+
+[33mcommit 6b74acd4d6d939bfd05ecf2019045df26c104af5[m[33m ([m[1;31morigin/Module_product[m[33m)[m
+Author: Dimaalahdab <dimaalahdab1@gmail.com>
+Date:   Mon Sep 22 01:37:47 2025 +0300
+
+    Im dima. i add product show blade.php and products_show.css.Do not forget to handle the edit  product button to show it only for the owner of the product and disappear when any other user is seeing the product
+
+ Mix%20Group                                 | 1 [31m-[m
+ {resources => public}/css/products_show.css | 0
+ 2 files changed, 1 deletion(-)
+
+[33mcommit a041c343aaa7e812726d83003918164f55ce2c85[m
+Author: Dimaalahdab <dimaalahdab1@gmail.com>
+Date:   Mon Sep 22 00:48:29 2025 +0300
+
+    Im dima. i add product show blade.php and products_show.css.Do not forget to handle the edit  product button to show it only for the owner of the product and disappear when any other user is seeing the product
+
+ resources/views/products/product_show.blade.php | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[33mcommit a3f7b5711fbf6994a43b18bb56bc4d4bfd219865[m
+Merge: cd09bea 0a67e70
+Author: Dimaalahdab <dimaalahdab1@gmail.com>
+Date:   Mon Sep 22 00:37:57 2025 +0300
+
+    Im dima. i add product show blade.php and products_show.css.Do not forget to handle the edit  product button to show it only for the owner of the product and disappear when any other user is seeing the product
+
+[33mcommit cd09bea12d399fd9d8610b8f7691f934c195a3b3[m
+Author: Dimaalahdab <dimaalahdab1@gmail.com>
+Date:   Mon Sep 22 00:07:51 2025 +0300
+
+    i am dima. i add show.blade.php and products.css. i finish product show frontend
+
+ Mix%20Group                            |   1 [32m+[m
+ resources/css/products.css             | 395 [32m+++++++++++++++++++++++++++++++++[m
+ resources/views/layouts/show.blade.php | 123 [32m++++++++++[m
+ 3 files changed, 519 insertions(+)
+
+[33mcommit 0a67e70fb907ffdb86da576e6b9e76e642857c97[m
+Author: malek <malekshaaban2004@gmail.com>
+Date:   Sun Sep 21 20:59:01 2025 +0300
+
+    Add frontend for product module and update configuration
+    
+    Added create.blade.php (product creation form)
+    Added edit.blade.php (product editing form)
+    Added index.blade.php (marketplace product listing)
+    Added products.css for styling
+    Updated routes for product module
+
+ .env.example                              |  12 [32m+[m[31m-[m
+ public/css/products.css                   | 390 [32m++++++++++++++++++++++++++++++[m
+ resources/views/products/create.blade.php | 275 [32m+++++++++++++++++++++[m
+ resources/views/products/edit.blade.php   | 369 [32m++++++++++++++++++++++++++++[m
+ resources/views/products/index.blade.php  | 196 [32m+++++++++++++++[m
+ routes/web.php                            |  12 [32m+[m
+ 6 files changed, 1248 insertions(+), 6 deletions(-)
+
+[33mcommit 2adfeb08658d4965a549040ee36b5f1a2a95aea9[m
+Author: GOATCHERKI <c.zikocherki@gmail.com>
+Date:   Sat Sep 20 14:34:23 2025 +0300
+
+    main layout with mobile menu
+
+ resources/views/components/footer.blade.php        |  16 [32m+[m
+ resources/views/dashboard.blade.php                |  12 [32m+[m[31m-[m
+ resources/views/layouts/app.blade.php              |   4 [32m+[m[31m-[m
+ resources/views/layouts/base.blade.php             | 574 [32m+++++++++++++++++++++[m
+ resources/views/layouts/guest.blade.php            |   4 [32m+[m[31m-[m
+ resources/views/layouts/navigation.blade.php       |   4 [32m+[m[31m-[m
+ resources/views/profile/edit.blade.php             |  14 [32m+[m[31m-[m
+ .../partials/update-password-form.blade.php        |   6 [32m+[m[31m-[m
+ .../update-profile-information-form.blade.php      |  10 [32m+[m[31m-[m
+ 9 files changed, 623 insertions(+), 21 deletions(-)
+
+[33mcommit 8f029777a06ebc1df8685cbdf9906dff4bc817c5[m
+Author: Tarek Anakkar <tarektrusk@gmail.com>
+Date:   Thu Sep 18 19:22:12 2025 +0300
+
+    does minimal edits
+
+ composer.json     |  1 [32m+[m
+ composer.lock     | 63 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-[m
+ package-lock.json | 11 [32m++++++[m[31m----[m
+ package.json      |  9 [32m+++++++[m[31m-[m
+ routes/auth.php   | 43 [32m++++++++++[m[31m---------------------------[m
+ 5 files changed, 89 insertions(+), 38 deletions(-)
+
+[33mcommit 7f58e93df075dd8df1b19f121599c1daf78ce5a0[m[33m ([m[1;31morigin/social-interaction-ui[m[33m, [m[1;31morigin/social-feats[m[33m, [m[1;31morigin/products-show[m[33m, [m[1;31morigin/posts-feed-and-sorting[m[33m, [m[1;31morigin/Module_social[m[33m, [m[1;31morigin/Module_post[m[33m, [m[1;32msocial-interaction-ui[m[33m, [m[1;32msocial-feats[m[33m, [m[1;32mproducts-show[m[33m, [m[1;32mproducts-crud[m[33m, [m[1;32mposts-feed-and-sorting[m[33m, [m[1;32mcart-orders[m[33m, [m[1;32mModule_social[m[33m, [m[1;32mModule_product[m[33m, [m[1;32mModule_post[m[33m)[m
+Author: Ahmad Rihawi <ahmad.rihawi.ite@gmail.com>
+Date:   Thu Sep 18 14:16:13 2025 +0200
+
+    Project Setup
+
+ .../Auth/AuthenticatedSessionController.php        |   47 [32m+[m
+ .../Auth/ConfirmablePasswordController.php         |   40 [32m+[m
+ .../EmailVerificationNotificationController.php    |   24 [32m+[m
+ .../Auth/EmailVerificationPromptController.php     |   21 [32m+[m
+ .../Controllers/Auth/NewPasswordController.php     |   62 [32m+[m
+ app/Http/Controllers/Auth/PasswordController.php   |   29 [32m+[m
+ .../Auth/PasswordResetLinkController.php           |   44 [32m+[m
+ .../Controllers/Auth/RegisteredUserController.php  |   50 [32m+[m
+ .../Controllers/Auth/VerifyEmailController.php     |   27 [32m+[m
+ app/Http/Controllers/ProfileController.php         |   60 [32m+[m
+ app/Http/Requests/Auth/LoginRequest.php            |   85 [32m+[m
+ app/Http/Requests/ProfileUpdateRequest.php         |   30 [32m+[m
+ app/View/Components/AppLayout.php                  |   17 [32m+[m
+ app/View/Components/GuestLayout.php                |   17 [32m+[m
+ composer.json                                      |    1 [31m-[m
+ composer.lock                                      |   63 [32m+[m[31m-[m
+ .../2025_09_18_102614_create_posts_table.php       |   28 [32m+[m
+ .../2025_09_18_102622_create_products_table.php    |   27 [32m+[m
+ .../2025_09_18_102631_create_comments_table.php    |   25 [32m+[m
+ .../2025_09_18_102639_create_reactions_table.php   |   26 [32m+[m
+ .../2025_09_18_102715_create_followers_table.php   |   25 [32m+[m
+ .../2025_09_18_102735_create_orders_table.php      |   25 [32m+[m
+ .../2025_09_18_102743_create_order_items_table.php |   27 [32m+[m
+ package-lock.json                                  | 4005 [32m++++++++++++++++++++[m
+ package.json                                       |    6 [32m+[m[31m-[m
+ postcss.config.js                                  |    6 [32m+[m
+ resources/css/app.css                              |   14 [32m+[m[31m-[m
+ resources/js/app.js                                |    6 [32m+[m
+ resources/views/auth/confirm-password.blade.php    |   27 [32m+[m
+ resources/views/auth/forgot-password.blade.php     |   25 [32m+[m
+ resources/views/auth/login.blade.php               |   47 [32m+[m
+ resources/views/auth/register.blade.php            |   52 [32m+[m
+ resources/views/auth/reset-password.blade.php      |   39 [32m+[m
+ resources/views/auth/verify-email.blade.php        |   31 [32m+[m
+ .../views/components/application-logo.blade.php    |    3 [32m+[m
+ .../views/components/auth-session-status.blade.php |    7 [32m+[m
+ resources/views/components/danger-button.blade.php |    3 [32m+[m
+ resources/views/components/dropdown-link.blade.php |    1 [32m+[m
+ resources/views/components/dropdown.blade.php      |   35 [32m+[m
+ resources/views/components/input-error.blade.php   |    9 [32m+[m
+ resources/views/components/input-label.blade.php   |    5 [32m+[m
+ resources/views/components/modal.blade.php         |   78 [32m+[m
+ resources/views/components/nav-link.blade.php      |   11 [32m+[m
+ .../views/components/primary-button.blade.php      |    3 [32m+[m
+ .../views/components/responsive-nav-link.blade.php |   11 [32m+[m
+ .../views/components/secondary-button.blade.php    |    3 [32m+[m
+ resources/views/components/text-input.blade.php    |    3 [32m+[m
+ resources/views/dashboard.blade.php                |   17 [32m+[m
+ resources/views/layouts/app.blade.php              |   36 [32m+[m
+ resources/views/layouts/guest.blade.php            |   30 [32m+[m
+ resources/views/layouts/navigation.blade.php       |  100 [32m+[m
+ resources/views/profile/edit.blade.php             |   29 [32m+[m
+ .../profile/partials/delete-user-form.blade.php    |   55 [32m+[m
+ .../partials/update-password-form.blade.php        |   48 [32m+[m
+ .../update-profile-information-form.blade.php      |   64 [32m+[m
+ routes/auth.php                                    |   59 [32m+[m
+ routes/web.php                                     |   13 [32m+[m
+ tailwind.config.js                                 |   21 [32m+[m
+ tests/Feature/Auth/AuthenticationTest.php          |   54 [32m+[m
+ tests/Feature/Auth/EmailVerificationTest.php       |   58 [32m+[m
+ tests/Feature/Auth/PasswordConfirmationTest.php    |   44 [32m+[m
+ tests/Feature/Auth/PasswordResetTest.php           |   73 [32m+[m
+ tests/Feature/Auth/PasswordUpdateTest.php          |   51 [32m+[m
+ tests/Feature/Auth/RegistrationTest.php            |   31 [32m+[m
+ tests/Feature/ProfileTest.php                      |   99 [32m+[m
+ vite.config.js                                     |    2 [31m-[m
+ 66 files changed, 6033 insertions(+), 81 deletions(-)
+
+[33mcommit a9d1071b8ead0170fc77a076cb99bdad8926b021[m
+Author: Ahmad Rihawi <ahmad.rihawi.ite@gmail.com>
+Date:   Thu Sep 18 13:17:01 2025 +0200
+
+    feat: initialize project with Laravel Breeze authentication
+
+ composer.json |  1 [32m+[m
+ composer.lock | 63 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-[m
+ package.json  |  6 [32m+++++[m[31m-[m
+ 3 files changed, 68 insertions(+), 2 deletions(-)
+
+[33mcommit 8753874df01b7e7839b81d5b195033d44543c329[m[33m ([m[1;31morigin/users-setting[m[33m, [m[1;31morigin/User[m[33m, [m[1;32mmain[m[33m)[m
+Author: MohamadJalal-1085 <mohamadjalal1085@gmail.com>
+Date:   Wed Sep 17 22:14:10 2025 +0300
+
+    First Commit
+
+ .editorconfig                                      |   18 [32m+[m
+ .env.example                                       |   65 [32m+[m
+ .gitattributes                                     |   11 [32m+[m
+ .github/workflows/issues.yml                       |   12 [32m+[m
+ .github/workflows/pull-requests.yml                |   12 [32m+[m
+ .github/workflows/tests.yml                        |   47 [32m+[m
+ .github/workflows/update-changelog.yml             |   13 [32m+[m
+ .gitignore                                         |   24 [32m+[m
+ .styleci.yml                                       |    9 [32m+[m
+ CHANGELOG.md                                       |   86 [32m+[m
+ README.md                                          |   61 [32m+[m
+ app/Http/Controllers/Controller.php                |    8 [32m+[m
+ app/Models/User.php                                |   48 [32m+[m
+ app/Providers/AppServiceProvider.php               |   24 [32m+[m
+ artisan                                            |   18 [32m+[m
+ bootstrap/app.php                                  |   18 [32m+[m
+ bootstrap/cache/.gitignore                         |    2 [32m+[m
+ bootstrap/providers.php                            |    5 [32m+[m
+ composer.json                                      |   75 [32m+[m
+ composer.lock                                      | 8462 [32m++++++++++++++++++++[m
+ config/app.php                                     |  126 [32m+[m
+ config/auth.php                                    |  115 [32m+[m
+ config/cache.php                                   |  108 [32m+[m
+ config/database.php                                |  183 [32m+[m
+ config/filesystems.php                             |   80 [32m+[m
+ config/logging.php                                 |  132 [32m+[m
+ config/mail.php                                    |  118 [32m+[m
+ config/queue.php                                   |  112 [32m+[m
+ config/services.php                                |   38 [32m+[m
+ config/session.php                                 |  217 [32m+[m
+ database/.gitignore                                |    1 [32m+[m
+ database/factories/UserFactory.php                 |   44 [32m+[m
+ .../0001_01_01_000000_create_users_table.php       |   49 [32m+[m
+ .../0001_01_01_000001_create_cache_table.php       |   35 [32m+[m
+ .../0001_01_01_000002_create_jobs_table.php        |   57 [32m+[m
+ database/seeders/DatabaseSeeder.php                |   23 [32m+[m
+ package.json                                       |   17 [32m+[m
+ phpunit.xml                                        |   34 [32m+[m
+ public/.htaccess                                   |   25 [32m+[m
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 [32m+[m
+ public/robots.txt                                  |    2 [32m+[m
+ resources/css/app.css                              |   11 [32m+[m
+ resources/js/app.js                                |    1 [32m+[m
+ resources/js/bootstrap.js                          |    4 [32m+[m
+ resources/views/welcome.blade.php                  |  277 [32m+[m
+ routes/console.php                                 |    8 [32m+[m
+ routes/web.php                                     |    7 [32m+[m
+ storage/app/.gitignore                             |    4 [32m+[m
+ storage/app/private/.gitignore                     |    2 [32m+[m
+ storage/app/public/.gitignore                      |    2 [32m+[m
+ storage/framework/.gitignore                       |    9 [32m+[m
+ storage/framework/cache/.gitignore                 |    3 [32m+[m
+ storage/framework/cache/data/.gitignore            |    2 [32m+[m
+ storage/framework/sessions/.gitignore              |    2 [32m+[m
+ storage/framework/testing/.gitignore               |    2 [32m+[m
+ storage/framework/views/.gitignore                 |    2 [32m+[m
+ storage/logs/.gitignore                            |    2 [32m+[m
+ tests/Feature/ExampleTest.php                      |   19 [32m+[m
+ tests/TestCase.php                                 |   10 [32m+[m
+ tests/Unit/ExampleTest.php                         |   16 [32m+[m
+ vite.config.js                                     |   13 [32m+[m
+ 62 files changed, 10950 insertions(+)
+
+[33mcommit 62919622cd9990ee3f24c192663e4fcfbba17d77[m
+Author: YASSIN JUMAAH <engyassin1029@gmail.com>
+Date:   Wed Sep 17 18:06:29 2025 +0000
+
+    Deleted README.md
+
+ README.md | 20 [31m--------------------[m
+ 1 file changed, 20 deletions(-)
+
+[33mcommit 4923f50e766aeaaf8ddfe046119d12058cca4dbe[m[33m ([m[1;31morigin/mix_group[m[33m)[m
+Author: EARTechIT <eartechit.support@eartechit.com>
+Date:   Tue Sep 9 09:43:03 2025 +0000
+
+    Added README.md
+
+ README.md | 20 [32m++++++++++++++++++++[m
+ 1 file changed, 20 insertions(+)
