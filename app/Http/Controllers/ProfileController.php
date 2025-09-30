@@ -8,38 +8,60 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     */
-    public function edit(Request $request): View
-    {
-        return view('profile.edit', [
-            'user' => $request->user(),
-        ]);
-    }
+   // Show profile page
+public function show(): View
+{
+    $user = auth()->user();
 
-    /**
-     * Update the user's profile information.
-     */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
-    {
-        $request->user()->fill($request->validated());
+    // Load user products
+    $products = $user->products()->latest()->get();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+    return view('profile.profile', compact('user', 'products'));
+}
+
+    // Edit profile page
+   public function edit()
+{
+    $user = auth()->user();
+    return view('profile.edit', compact('user'));
+}
+
+
+    // Update profile
+    public function update(Request $request)
+{
+    $user = auth()->user();
+
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'username' => 'required|string|max:255|unique:users,username,' . $user->id,
+        'bio' => 'nullable|string|max:500',
+        'current_password' => 'required_with:new_password|string',
+        'new_password' => 'nullable|string|min:8|confirmed',
+    ]);
+
+    $user->name = $request->name;
+    $user->username = $request->username;
+    $user->bio = $request->bio;
+
+    if ($request->filled('new_password')) {
+        if (!\Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors(['current_password' => 'Current password is incorrect']);
         }
-
-        $request->user()->save();
-
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        $user->password = \Hash::make($request->new_password);
     }
 
-    /**
-     * Delete the user's account.
-     */
+    $user->save();
+
+    return redirect()->route('profile.show')->with('success', 'Profile updated successfully!');
+}
+
+
+    // Delete account
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
@@ -47,14 +69,52 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-
         Auth::logout();
-
         $user->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return Redirect::to('/');
+        return redirect('/');
     }
+
+
+    // Update avatar
+public function updateAvatar(Request $request)
+{
+    $request->validate([
+        'avatar' => 'required|image|max:2048', // max 2MB
+    ]);
+
+    $user = auth()->user();
+
+    if ($request->file('avatar')) {
+        $path = $request->file('avatar')->store('avatars', 'public');
+        $user->avatar_path = $path;
+        $user->save();
+    }
+
+    return redirect()->back()->with('success', 'Avatar updated!');
+}
+
+// Update cover
+public function updateCover(Request $request)
+{
+    $request->validate([
+        'cover' => 'required|image|max:4096', // max 4MB
+    ]);
+
+    $user = auth()->user();
+
+    if ($request->file('cover')) {
+        $path = $request->file('cover')->store('covers', 'public');
+        $user->cover_path = $path;
+        $user->save();
+    }
+
+    return redirect()->back()->with('success', 'Cover image updated!');
+}
+
+
+
 }

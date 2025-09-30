@@ -466,12 +466,15 @@
             </ul>
             
             <ul class="nav flex-column sidebar-profile">
-                <li class="nav-item">
-                    <a href="{{ route('profile.edit')}}" class="nav-link d-flex align-items-center{{ Request::is('profile') ? ' active' : '' }}">
-                        <img src="/profile.jpg" alt="Profile" class="sidebar-profile-img me-2">
-                        <span>Profile</span>
-                    </a>
-                </li>
+               <li class="nav-item">
+    <a href="{{ route('profile.show') }}" class="nav-link d-flex align-items-center{{ Request::is('profile') ? ' active' : '' }}">
+        <img src="{{ auth()->user()?->avatar_url ?: asset('images/default-avatar.png') }}" 
+             alt="Profile" 
+             class="sidebar-profile-img me-2">
+        <span>Profile</span>
+    </a>
+</li>
+
                 <li class="nav-item">
                     <a href="" class="nav-link{{ Request::is('settings') ? ' active' : '' }}">
                         <i class="bi {{ Request::is('settings') ? 'bi-gear-fill' : 'bi-gear' }} icon"></i>
