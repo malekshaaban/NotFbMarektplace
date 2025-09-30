@@ -49,13 +49,21 @@ class User extends Authenticatable
         ];
     }
 
-    public function getAvatarUrlAttribute(): string
-    {
-        if ($this->avatar_path) {
-            return asset($this->avatar_path); // generates full URL
-        }
-        // fallback to a default avatar
-        return asset('images/avatars/default.png');
-    }
+ // User.php
+public function getAvatarUrlAttribute()
+{
+    return $this->avatar_path ? asset('storage/' . $this->avatar_path) : asset('images/default-avatar.png');
+}
+
+// app/Models/User.php
+public function posts()
+{
+    return $this->hasMany(Post::class);
+}
+
+public function products()
+{
+    return $this->hasMany(Product::class);
+}
 
 }

@@ -60,16 +60,26 @@
 
 <!-- Header -->
 <div class="header d-flex align-items-center justify-content-between mb-4">
-    <h1 class="title" style="font-size: clamp(22px, 3.4vw, 32px); margin: 0; color: var(--text, #e6edf3);">Social Feed</h1>
+    <h1 class="title" style="font-size: clamp(22px, 3.4vw, 32px); margin: 0; color: var(--text, #e6edf3);">
+        Social Feed
+    </h1>
+
     <div class="actions d-flex gap-3 align-items-center">
-      
-        </a>
-        <a href="#" class="btn btn-primary" style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
+        <a href="#" class="btn btn-primary" 
+           style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
             <i class="bi bi-plus"></i> Add Post
         </a>
-        <img src="{{ Auth::user()->profile_photo ?? 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face' }}" alt="Profile" class="rounded-circle" style="width: 32px; height: 32px; border: 1px solid var(--border, rgba(255,255,255,.1));">
+
+        <!-- User Avatar -->
+        <img src="{{ Auth::user()?->avatar_path 
+            ? asset('storage/' . Auth::user()->avatar_path) 
+            : asset('images/default-avatar.png') }}" 
+             alt="Profile" 
+             class="rounded-circle" 
+             style="width: 32px; height: 32px; border: 1px solid var(--border, rgba(255,255,255,.1)); object-fit: cover;">
     </div>
 </div>
+
 
 <!-- Main Content Layout -->
 <div class="feed-layout">

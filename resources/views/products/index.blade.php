@@ -6,17 +6,33 @@
 <!-- Header -->
 <div class="header d-flex align-items-center justify-content-between mb-4">
     <link rel="stylesheet" href="{{ asset('css/products.css') }}">
-    <h1 class="title" style="font-size: clamp(22px, 3.4vw, 32px); margin: 0; color: var(--text, #e6edf3);">Marketplace</h1>
+    <h1 class="title" style="font-size: clamp(22px, 3.4vw, 32px); margin: 0; color: var(--text, #e6edf3);">
+        Marketplace
+    </h1>
+
     <div class="actions d-flex gap-3 align-items-center">
-        <a href="{{ url('/') }}" class="btn btn-primary" style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
+        <a href="{{ url('/') }}" class="btn btn-primary" 
+           style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
             <i class="bi bi-arrow-left"></i> Back to Feed
         </a>
-        <a href="/products/create" class="btn btn-primary" style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
+
+        <a href="/products/create" class="btn btn-primary" 
+           style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
             <i class="bi bi-plus"></i> Add Product
         </a>
-        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="rounded-circle" style="width: 32px; height: 32px; border: 1px solid var(--border, rgba(255,255,255,.1));">
+
+        <!-- User Avatar -->
+        <a href="{{ route('profile.show') }}">
+            <img src="{{ Auth::user()?->avatar_path 
+                ? asset('storage/' . Auth::user()->avatar_path) 
+                : asset('images/default-avatar.png') }}" 
+                 alt="Profile" 
+                 class="rounded-circle" 
+                 style="width: 32px; height: 32px; border: 1px solid var(--border, rgba(255,255,255,.1)); object-fit: cover;">
+        </a>
     </div>
 </div>
+
 
 <!-- Filters -->
 <div class="card mb-4" style="background: color-mix(in srgb, var(--card, #0f1720) 92%, black 8%); border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: var(--radius, 16px); box-shadow: var(--shadow, 0 12px 30px rgba(0,0,0,.35)); transition: none;">
