@@ -144,37 +144,50 @@ h3 { font-size: clamp(16px, 2.0vw, 18px); font-weight: 600; margin: 0; }
     gap: 20px;
 }
 
+.cart-item-img {
+    width: 80px;           /* Keep container consistent */
+    height: 80px;
+    object-fit: cover;     /* Ensure image fits nicely */
+    border-radius: 8px;
+    display: block;
+}
+
 .cart-item {
     display: grid;
     grid-template-columns: 80px 1fr auto auto;
     gap: 16px;
-    align-items: start;
-    padding: 20px;
+    align-items: center;   /* align items vertically */
+    padding: 16px;         /* slightly reduce padding */
     background: color-mix(in srgb, var(--card) 95%, white 5%);
     border: 1px solid var(--border);
     border-radius: 12px;
     position: relative;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cart-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0,0,0,.4);
+.wishlist-btn, .remove-btn {
+    z-index: 2;            /* ensure buttons stay above image */
+}
+
+.cart-item .wishlist-btn {
+    top: 8px;
+    left: 8px;
+}
+
+.cart-item .remove-btn {
+    top: 8px;
+    right: 8px;
 }
 
 .item-image {
     width: 80px;
     height: 80px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #1f2937, #374151);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
-    position: relative;
     overflow: hidden;
+    border-radius: 8px;
+    position: relative;
 }
-
 .item-info {
     display: flex;
     flex-direction: column;

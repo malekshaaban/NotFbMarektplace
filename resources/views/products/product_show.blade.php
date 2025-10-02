@@ -63,6 +63,15 @@
             </div>
 
             <!-- Product Info -->
+
+
+
+            @php
+    $inCart = auth()->check() 
+        ? auth()->user()->cart?->items()->where('product_id', $product->id)->exists() 
+        : false;
+@endphp
+
             <div>
                 <div class="card">
                     <div style="margin-bottom: 24px;">
@@ -90,18 +99,21 @@
                         </div>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
-    @if($product->in_stock)
-        <button class="btn btn--primary btn--large" style="flex: 1;">
-            <i class="fas fa-shopping-cart"></i> Add to Cart
-        </button>
-    @else
-        <button class="btn btn--disabled btn--large" style="flex: 1; background-color: #ccc; cursor: not-allowed;" disabled>
-            <i class="fas fa-shopping-cart"></i> Out of Stock
-        </button>
-        <span style="color: #dc2626; font-weight: 600;">Cannot add to cart because this product is out of stock.</span>
-    @endif
-</div>
+          @if($product->in_stock)
+    <button id="cart-btn" class="btn btn--primary btn--large" data-id="{{ $product->id }}">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-btn-text">
+            {{ $inCart ? 'Remove from Cart' : 'Add to Cart' }}
+        </span>
+    </button>
+@else
+    <button class="btn btn--disabled btn--large" disabled>
+        <i class="fas fa-shopping-cart"></i> Out of Stock
+    </button>
+@endif
+
+
+
 
                         <!-- <button class="btn btn--secondary btn--icon btn--large">
                             <i class="fas fa-heart"></i>
@@ -130,5 +142,65 @@
             <div class="lead" style="line-height: 1.6;">{{ $product->description }}</div>
         </div>
     </div>
+
+
+   <!-- Toast container -->
+<div id="cart-toast" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+"></div>
+
+<script>
+const btn = document.getElementById('cart-btn');
+const toast = document.getElementById('cart-toast');
+
+function showToast(message) {
+    toast.innerText = message;
+    toast.style.display = 'block';
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 2000); // disappears after 2 seconds
+}
+
+if(btn){
+    btn.addEventListener('click', async () => {
+        const productId = btn.dataset.id;
+
+        const res = await fetch(`/cart/toggle/${productId}`, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            }
+        });
+
+        const data = await res.json();
+
+        // Show toast instead of alert
+        showToast(data.message);
+
+        // Update button text
+        document.getElementById('cart-btn-text').innerText =
+            data.status === 'added' ? 'Remove from Cart' : 'Add to Cart';
+
+        // Optionally update cart count in header
+        const cartCount = document.getElementById('cart-count');
+        if(cartCount){
+            let count = parseInt(cartCount.innerText);
+            count = data.status === 'added' ? count + 1 : count - 1;
+            cartCount.innerText = count;
+        }
+    });
+}
+</script>
+
 </body>
 </html>

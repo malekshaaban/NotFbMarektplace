@@ -11,15 +11,31 @@
     </h1>
 
     <div class="actions d-flex gap-3 align-items-center">
+        <!-- Back to Feed -->
         <a href="{{ url('/') }}" class="btn btn-primary" 
            style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
             <i class="bi bi-arrow-left"></i> Back to Feed
         </a>
 
+        <!-- Add Product -->
         <a href="/products/create" class="btn btn-primary" 
            style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
             <i class="bi bi-plus"></i> Add Product
         </a>
+
+        <!-- Cart Icon -->
+       <a href="{{ route('cart.index', ['user' => auth()->id()]) }}" 
+   class="btn btn-primary position-relative"
+   style="background: linear-gradient(180deg, var(--primary, #14B8A6), var(--primary-600, #0D9488)); color: #051d1a; border-color: transparent;">
+    <i class="bi bi-cart3"></i> Cart
+    @if(session('cart') && count(session('cart')) > 0)
+        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+              style="font-size: 10px; border-radius: 50%;">
+              {{ count(session('cart')) }}
+        </span>
+    @endif
+</a>
+
 
         <!-- User Avatar -->
         <a href="{{ route('profile.show') }}">

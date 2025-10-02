@@ -1,43 +1,6 @@
 // Cart Data, if they don't appear open developer tools on chrome -> console -> paste this localStorage.removeItem('cart'); location.reload();
 
-let cartData = [
-    {
-        id: 1,
-        name: "MacBook Pro 16\" M3",
-        seller: "Apple Store",
-        rating: 4.8,
-        reviews: 1234,
-        price: 2499.00,
-        originalPrice: 2699.00,
-        quantity: 1,
-        image: "💻",
-        friends: ["Sarah", "Mike", "Anna"]
-    },
-    {
-        id: 2,
-        name: "iPhone 15 Pro Max",
-        seller: "TechWorld",
-        rating: 4.9,
-        reviews: 2156,
-        price: 1199.00,
-        originalPrice: null,
-        quantity: 1,
-        image: "📱",
-        friends: ["John", "Emma"]
-    },
-    {
-        id: 3,
-        name: "AirPods Pro (2nd gen)",
-        seller: "Audio Plus",
-        rating: 4.7,
-        reviews: 892,
-        price: 249.00,
-        originalPrice: 279.00,
-        quantity: 2,
-        image: "🎧",
-        friends: ["Lisa", "Tom", "Kate", "Alex"]
-    }
-];
+
 
 // Wishlist
 let wishlist = new Set([2]);
@@ -288,73 +251,73 @@ function handleHistoryClick(event) {
     }, 1000);
 }
 
-// Save cart to localStorage
-function saveCart() {
-    localStorage.setItem('cart', JSON.stringify(cartData));
-}
+// // Save cart to localStorage
+// function saveCart() {
+//     localStorage.setItem('cart', JSON.stringify(cartData));
+// }
 
-// Load cart from localStorage
-function loadCart() {
-    const saved = localStorage.getItem('cart');
-    if (saved) {
-        cartData = JSON.parse(saved);
-    }
+// // Load cart from localStorage
+// function loadCart() {
+//     const saved = localStorage.getItem('cart');
+//     if (saved) {
+//         cartData = JSON.parse(saved);
+//     }
     
-    const savedWishlist = localStorage.getItem('wishlist');
-    if (savedWishlist) {
-        wishlist = new Set(JSON.parse(savedWishlist));
-    }
-}
+//     const savedWishlist = localStorage.getItem('wishlist');
+//     if (savedWishlist) {
+//         wishlist = new Set(JSON.parse(savedWishlist));
+//     }
+// }
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    loadCart();
-    initCart();
-});
+// // Initialize when DOM is loaded
+// document.addEventListener('DOMContentLoaded', () => {
+//     loadCart();
+//     initCart();
+// });
 
-// Handle keyboard navigation
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        // Close any open modals or focus states
-        document.activeElement?.blur();
-    }
-});
+// // Handle keyboard navigation
+// document.addEventListener('keydown', (e) => {
+//     if (e.key === 'Escape') {
+//         // Close any open modals or focus states
+//         document.activeElement?.blur();
+//     }
+// });
 
-// Auto-save cart periodically
-setInterval(saveCart, 30000); // Save every 30 seconds
+// // Auto-save cart periodically
+// setInterval(saveCart, 30000); // Save every 30 seconds
 
-// Add ripple animation to CSS
-const rippleStyle = document.createElement('style');
-rippleStyle.textContent = `
-    @keyframes ripple {
-        to {
-            transform: scale(4);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(rippleStyle);
-let appliedCoupon = null;
-let discountValue = 0;
+// // Add ripple animation to CSS
+// const rippleStyle = document.createElement('style');
+// rippleStyle.textContent = `
+//     @keyframes ripple {
+//         to {
+//             transform: scale(4);
+//             opacity: 0;
+//         }
+//     }
+// `;
+// document.head.appendChild(rippleStyle);
+// let appliedCoupon = null;
+// let discountValue = 0;
 
-// Sample coupon codes
-const coupons = {
-    "SAVE10": 0.10, // 10% off
-    "FREESHIP": 29.99, // Free shipping
-    "WELCOME5": 5.00 // $5 off
-};
+// // Sample coupon codes
+// const coupons = {
+//     "SAVE10": 0.10, // 10% off
+//     "FREESHIP": 29.99, // Free shipping
+//     "WELCOME5": 5.00 // $5 off
+// };
 
-function validateCoupon(code) {
-    code = code.trim().toUpperCase();
-    if (coupons[code]) {
-        appliedCoupon = code;
-        discountValue = coupons[code];
-    } else {
-        appliedCoupon = null;
-        discountValue = 0;
-    }
-    updateCartSummary();
-}
+// function validateCoupon(code) {
+//     code = code.trim().toUpperCase();
+//     if (coupons[code]) {
+//         appliedCoupon = code;
+//         discountValue = coupons[code];
+//     } else {
+//         appliedCoupon = null;
+//         discountValue = 0;
+//     }
+//     updateCartSummary();
+// }
 
 function updateCartSummary() {
     const subtotal = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);

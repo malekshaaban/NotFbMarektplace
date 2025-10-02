@@ -9,6 +9,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ChatController;
 
 
+
 Route::get('/', function () {
     return view('feed');
 });
@@ -36,20 +37,20 @@ Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.update-avatar');
     Route::post('/profile/cover', [ProfileController::class, 'updateCover'])->name('profile.update-cover');
 
-
 Route::prefix('cart')->group(function () {
-    Route::get('/', [CartController::class, 'index'])->name('cart.index');
+    Route::get('/{user?}', [CartController::class, 'index'])->name('cart.index');
     Route::post('/add/{id}', [CartController::class, 'add'])->name('cart.add');
     Route::post('/update/{id}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 });
 
 
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/history', [OrderController::class, 'history'])->name('orders.history'); 
     Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');         
-    Route::post('/checkout', [OrderController::class, 'checkout'])->name('orders.checkout');
+Route::post('/checkout', [OrderController::class, 'checkout'])->name('checkout')->middleware('auth');
 });
 require __DIR__.'/auth.php';
 
@@ -76,3 +77,17 @@ Route::middleware('auth')->group(function () {
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
 Route::post('/chat', [ChatController::class, 'sendMessage'])->name('chat.send');
+
+
+Route::post('/cart/toggle/{product}', [CartController::class, 'toggle'])->name('cart.toggle');
+
+Route::middleware('auth')->group(function () {
+    // Show checkout form
+Route::get('/checkout', [OrderController::class, 'showCheckoutPage'])->name('checkout')->middleware('auth');
+
+    // Process checkout (POST)
+    Route::post('/checkout/process', [OrderController::class, 'checkout'])->name('checkout.process');
+});
+
+
+Route::get('/payment/{order}', [OrderController::class, 'showPayment'])->name('payment')->middleware('auth');

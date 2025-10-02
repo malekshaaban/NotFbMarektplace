@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Cart;
+use App\Models\CartItem;
 
 class OrderController extends Controller
 {
@@ -38,49 +40,85 @@ class OrderController extends Controller
     /**
      * Checkout → create order from session cart
      */
-    public function checkout(Request $request)
-    {
-        $cartKey = $this->getCartKey();
-        $cart = session($cartKey, []);
+   private function getUserCart()
+{
+    return Cart::firstOrCreate(['user_id' => auth()->id()]);
+}
 
-        if (empty($cart)) {
-            return redirect()->back()->with('error', 'Your cart is empty');
-        }
+public function showCheckoutPage()
+{
+    $cart = $this->getUserCart()->load('items.product');
 
-        DB::beginTransaction();
-
-        try {
-            // 1. Create order
-            $order = new Order();
-            $order->user_id = auth()->id();
-            $order->status = 'pending';
-            $order->total_amount = collect($cart)->sum(fn($item) => $item['price'] * $item['quantity']);
-            $order->save();
-
-            // 2. Create order items
-            foreach ($cart as $item) {
-                $orderItem = new OrderItem();
-                $orderItem->order_id = $order->id;
-                $orderItem->product_id = $item['id'];
-                $orderItem->product_name = $item['name'];
-                $orderItem->unit = 'pcs'; // or fetch from product if needed
-                $orderItem->price = $item['price'];
-                $orderItem->quantity = $item['quantity'];
-                $orderItem->save();
-            }
-
-            DB::commit();
-
-            // 3. Clear cart
-            session()->forget($cartKey);
-
-            return redirect()->route('orders.show', $order->id)
-                             ->with('success', 'Order placed successfully!');
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return redirect()->back()->with('error', 'Checkout failed: ' . $e->getMessage());
-        }
+    if ($cart->items->isEmpty()) {
+        return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
     }
+
+    $subtotal = $cart->items->sum(fn($item) => $item->product->price * $item->quantity);
+    $shipping = 10;
+    $tax = $subtotal * 0.15;
+    $total = $subtotal + $shipping + $tax;
+
+    return view('cart.checkout', compact('cart', 'subtotal', 'shipping', 'tax', 'total'));
+}
+
+public function checkout(Request $request)
+{
+    $cart = $this->getUserCart()->load('items.product');
+
+    if ($cart->items->isEmpty()) {
+        return redirect()->back()->with('error', 'Your cart is empty');
+    }
+
+    DB::beginTransaction();
+
+    try {
+        $subtotal = $cart->items->sum(fn($item) => $item->product->price * $item->quantity);
+        $shipping = 10;
+        $tax = $subtotal * 0.15;
+        $totalAmount = $subtotal + $shipping + $tax;
+
+        // Create order
+        $order = Order::create([
+            'user_id' => auth()->id(),
+            'status' => 'pending', // or 'paid' if you want
+            'total_amount' => $totalAmount,
+        ]);
+
+        // Create order items
+        foreach ($cart->items as $item) {
+            OrderItem::create([
+                'order_id' => $order->id,
+                'product_id' => $item->product_id,
+                'product_name' => $item->product->name,
+                'unit' => 'pcs',
+                'price' => $item->product->price,
+                'quantity' => $item->quantity,
+            ]);
+        }
+
+        // Clear cart
+        $cart->items()->delete();
+
+        DB::commit();
+
+        // Redirect to payment page with order info
+        return redirect()->route('payment', ['order' => $order->id]);
+
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return redirect()->back()->with('error', 'Checkout failed: ' . $e->getMessage());
+    }
+}
+
+
+
+public function showPayment($orderId)
+{
+    $order = Order::with('items.product')->where('user_id', auth()->id())->findOrFail($orderId);
+
+    return view('payment', compact('order'));
+}
+
 
     /**
      * Order history for the logged-in user

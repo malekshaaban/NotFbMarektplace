@@ -4,72 +4,104 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Cart;
+use App\Models\CartItem;
 
 class CartController extends Controller
 {
-    private function getCartKey()
+    private function getUserCart()
     {
-        return auth()->check() ? "cart_" . auth()->id() : "cart_guest";
+        return Cart::firstOrCreate(['user_id' => auth()->id()]);
     }
 
-    public function index(Request $request)
+    // Show cart page
+    public function index()
     {
-        $cartKey = $this->getCartKey();
-        $cart = session($cartKey, []);
-        return view('cart.index', ["cart" => $cart]);
+        $cart = $this->getUserCart()->load('items.product');
+
+        $subtotal = $cart->items->sum(fn($item) => $item->product->price * $item->quantity);
+        $shipping = 10;
+        $tax = $subtotal * 0.15;
+        $total = $subtotal + $shipping + $tax;
+
+        return view('cart.index', compact('cart', 'subtotal', 'shipping', 'tax', 'total'));
     }
 
-    public function add(Request $request, $id)
+    // Add product
+    public function add(Request $request, $productId)
     {
-        $product = Product::findOrFail($id);
-        $cartKey = $this->getCartKey();
-        $cart = session($cartKey, []);
+        $product = Product::findOrFail($productId);
+        $cart = $this->getUserCart();
 
-        if(isset($cart[$id])) {
-            $cart[$id]['quantity']++;
+        $cartItem = $cart->items()->where('product_id', $productId)->first();
+
+        if ($cartItem) {
+            $cartItem->increment('quantity');
         } else {
-            $cart[$id] = [
-                "image"    => $product->image_url,
-                "name"     => $product->name,
-                "price"    => $product->price,
-                "id"       => $product->id,
-                "quantity" => 1,
-            ];
+            $cart->items()->create([
+                'product_id' => $product->id,
+                'quantity' => 1,
+            ]);
         }
 
-        session()->put($cartKey, $cart);
-
-        return redirect()->back()->with('success', 'Product added to cart!');
+        return redirect()->back()->with('success', "{$product->name} added to cart!");
     }
 
-    public function remove(Request $request, $id)
+    // Update quantity
+    public function update(Request $request, $productId)
     {
-        $cartKey = $this->getCartKey();
-        $cart = session($cartKey, []);
+        $quantity = (int) $request->input('quantity');
+        $cart = $this->getUserCart();
+        $item = $cart->items()->where('product_id', $productId)->first();
 
-        if(isset($cart[$id])) {
-            unset($cart[$id]);
-            session()->put($cartKey, $cart);
-        }
-
-        return redirect()->back()->with("success", "Item removed");
-    }
-
-    public function update(Request $request, $id)
-    {
-        $quantity = (int) $request->input("quantity");
-        $cartKey = $this->getCartKey();
-        $cart = session($cartKey, []);
-
-        if(isset($cart[$id])) {
+        if ($item) {
             if ($quantity <= 0) {
-                unset($cart[$id]);
+                $item->delete();
             } else {
-                $cart[$id]["quantity"] = $quantity;
+                $item->update(['quantity' => $quantity]);
             }
-            session()->put($cartKey, $cart);
         }
 
-        return redirect()->route('cart.index');
+        return redirect()->route('cart.index')->with('success', 'Cart updated.');
     }
+
+    // Remove product
+    public function remove($productId)
+    {
+        $cart = $this->getUserCart();
+        $cart->items()->where('product_id', $productId)->delete();
+
+        return redirect()->back()->with('success', 'Item removed from cart.');
+    }
+
+
+    public function toggle(Request $request, $productId)
+{
+    $product = Product::findOrFail($productId);
+    $cart = $this->getUserCart();
+
+    $cartItem = $cart->items()->where('product_id', $productId)->first();
+
+    if ($cartItem) {
+        // Product exists → remove it
+        $cartItem->delete();
+        return response()->json([
+            'status' => 'removed',
+            'message' => "{$product->name} removed from cart!"
+        ]);
+    } else {
+        // Product does not exist → add it
+        $cart->items()->create([
+            'product_id' => $product->id,
+            'quantity' => 1,
+        ]);
+        return response()->json([
+            'status' => 'added',
+            'message' => "{$product->name} added to cart!"
+        ]);
+    }
+}
+
 }
