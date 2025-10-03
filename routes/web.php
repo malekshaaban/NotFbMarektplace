@@ -98,7 +98,7 @@ Route::get('/checkout', [OrderController::class, 'showCheckoutPage'])->name('che
 Route::get('/payment/{order}', [OrderController::class, 'showPayment'])->name('payment')->middleware('auth');
 
 
-
+Route::get('/feed', [FeedController::class, 'index'])->name('feed.index');
 
 
 Route::middleware('auth')->group(function () {

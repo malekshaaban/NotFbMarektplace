@@ -439,9 +439,9 @@
             
             <ul class="nav flex-column flex-grow-1">
                 <li class="nav-item">
-                    <a href="{{ url('/') }}" 
-   class="nav-link{{ Request::is('/') ? ' active' : '' }}">
-    <i class="bi {{ Request::is('/') ? 'bi-house-door-fill' : 'bi-house-door' }} icon"></i>
+                    <a href="{{ url('/feed') }}" 
+   class="nav-link{{ Request::is('feed') ? ' active' : '' }}">
+    <i class="bi {{ Request::is('feed') ? 'bi-house-door-fill' : 'bi-house-door' }} icon"></i>
     <span>Home</span>
 </a>
 
