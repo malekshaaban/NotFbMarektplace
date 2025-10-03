@@ -1,0 +1,38 @@
+trigger:
+  branches:
+    include:
+      - users-home
+
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+# 1. Install Node.js
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Install Node.js'
+
+# 2. HTML syntax check using HTMLHint
+- script: |
+    echo "Running HTMLHint for HTML files:"
+    npx htmlhint "*.html" --config .htmlhintrc
+  displayName: 'HTML syntax check'
+
+- script: |
+    echo '{
+      "rules": {
+        "block-no-empty": true,
+        "color-no-invalid-hex": true
+      }
+    }' > .stylelintrc.json
+    echo "Running Stylelint for CSS files:"
+    npx stylelint "/*.css"
+  displayName: 'CSS Syntax Check'
+
+# 4. PHP syntax check using PHP linter
+- script: |
+    echo "Running PHP linter for PHP files:"
+    find . -name "*.php" -exec php -l {} \;
+  displayName: 'PHP syntax check'
