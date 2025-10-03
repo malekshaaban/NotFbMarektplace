@@ -16,7 +16,7 @@ use App\Http\Controllers\CommentController;
 
 
 Route::get('/', function () {
-    return view('feed');
+    return view('auth.login');
 });
 
 Route::get('/dashboard', function () {
@@ -98,7 +98,7 @@ Route::get('/checkout', [OrderController::class, 'showCheckoutPage'])->name('che
 Route::get('/payment/{order}', [OrderController::class, 'showPayment'])->name('payment')->middleware('auth');
 
 
-Route::get('/', [FeedController::class, 'index'])->name('feed.index');
+
 
 
 Route::middleware('auth')->group(function () {

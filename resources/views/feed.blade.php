@@ -8,11 +8,7 @@
         Social Feed
     </h1>
     <div style="display: flex; gap: 12px; align-items: center;">
-        <a href="{{ route('profile.show') }}">
-            <img src="{{ auth()->user()->avatar_path ? asset('storage/' . auth()->user()->avatar_path) : asset('images/default-avatar.png') }}" 
-                 alt="Profile" 
-                 style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border, rgba(255,255,255,.1)); object-fit: cover;">
-        </a>
+      
     </div>
 </div>
 
