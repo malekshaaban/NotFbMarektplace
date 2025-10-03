@@ -1,8 +1,10 @@
-trigger:
-  branches:
-    include:
-      - users-home
+# PHP
+# Test and package your PHP project.
+# Add steps that run tests, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/php
 
+trigger:
+- users-home
 
 pool:
   vmImage: ubuntu-latest
@@ -17,9 +19,10 @@ steps:
 # 2. HTML syntax check using HTMLHint
 - script: |
     echo "Running HTMLHint for HTML files:"
-    npx htmlhint "*.html" --config .htmlhintrc
+    npx htmlhint "**/*.html" --config .htmlhintrc
   displayName: 'HTML syntax check'
 
+# 3. CSS syntax check using Stylelint with inline configuration
 - script: |
     echo '{
       "rules": {
@@ -28,11 +31,11 @@ steps:
       }
     }' > .stylelintrc.json
     echo "Running Stylelint for CSS files:"
-    npx stylelint "/*.css"
+    npx stylelint "**/*.css"
   displayName: 'CSS Syntax Check'
 
 # 4. PHP syntax check using PHP linter
 - script: |
     echo "Running PHP linter for PHP files:"
-    find . -name "*.php" -exec php -l {} \;
-  displayName: 'PHP syntax check'
+    find . -type f -name "*.php" ! -path "./vendor/*" -exec php -l {} \;
+  displayName: 'PHP syntax check'
