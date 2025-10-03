@@ -7,6 +7,8 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\FeedController;
+
 
 
 
@@ -91,3 +93,12 @@ Route::get('/checkout', [OrderController::class, 'showCheckoutPage'])->name('che
 
 
 Route::get('/payment/{order}', [OrderController::class, 'showPayment'])->name('payment')->middleware('auth');
+
+
+Route::get('/', [FeedController::class, 'index'])->name('feed.index');
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/feed/create', [FeedController::class, 'create'])->name('feed.create');
+    Route::post('/feed', [FeedController::class, 'store'])->name('feed.store');
+});

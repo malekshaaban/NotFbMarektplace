@@ -109,8 +109,58 @@
     </div>
 
     <section class="panel is-active" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts">
-      <p>No posts yet.</p>
-    </section>
+    @if($posts->isEmpty())
+        <p>No posts yet.</p>
+    @else
+       <div class="posts-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+    @foreach ($posts as $post)
+        <div class="card" style="width: 100%; background: color-mix(in srgb, var(--card, #0f1720) 92%, black 8%); border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: var(--radius, 16px); box-shadow: var(--shadow, 0 12px 30px rgba(0,0,0,.35)); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.3s ease, transform 0.3s ease;">
+            
+            <!-- Post Image -->
+            @if($post->image_path)
+            <img src="{{ asset('storage/' . $post->image_path) }}" 
+                 alt="Post Image" 
+                 style="width:100%; height:192px; object-fit:cover; border-bottom: 1px solid var(--border, rgba(255,255,255,.1));"
+                 onerror="this.onerror=null;this.src='{{ asset('images/default-post.jpg') }}';">
+            @endif
+
+            <div class="card-body" style="padding: 22px 26px 16px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between;">
+                
+                <div>
+                    <!-- User Info -->
+                    <div class="post-user-info" style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                        <img src="{{ $post->user->avatar_path ? asset('storage/' . $post->user->avatar_path) : asset('images/default-avatar.png') }}" 
+                             alt="{{ $post->user->name }}" 
+                             style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
+                        <div style="display:flex; flex-direction:column;">
+                            <span style="font-weight:600; color:var(--text)">{{ $post->user->name }}</span>
+                            <span style="font-size:12px; color:var(--muted)">{{ '@'.$post->user->username }} • {{ $post->created_at?->diffForHumans() ?? 'N/A' }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Post Content -->
+                    <p style="margin:0; color:var(--text); font-size:14px; line-height:1.4; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical;">
+                        {{ $post->content }}
+                    </p>
+                </div>
+
+                <!-- Actions (optional like product price/view) -->
+                <div class="actions" style="margin-top:16px; padding-top:10px; border-top:1px solid var(--border, rgba(255,255,255,.1)); display:flex; justify-content:flex-end; gap:10px;">
+                    @auth
+                    <a href="#" class="btn btn-primary" style="padding:6px 12px; font-size:13px;">Like</a>
+                    <a href="#" class="btn btn-primary" style="padding:6px 12px; font-size:13px;">Comment</a>
+                    @endauth
+                </div>
+
+            </div>
+        </div>
+    @endforeach
+</div>
+
+        </div>
+    @endif
+</section>
+
     <section class="panel" id="panel-purchases" role="tabpanel" aria-labelledby="tab-purchases">
       <p>No purchases yet.</p>
     </section>

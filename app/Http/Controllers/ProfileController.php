@@ -20,8 +20,13 @@ public function show(): View
     // Load user products
     $products = $user->products()->latest()->get();
 
-    return view('profile.profile', compact('user', 'products'));
+    // Load user posts
+    $posts = $user->posts()->latest()->get();
+
+    // Pass all variables to the view
+    return view('profile.profile', compact('user', 'products', 'posts'));
 }
+
 
     // Edit profile page
    public function edit()
@@ -114,6 +119,8 @@ public function updateCover(Request $request)
 
     return redirect()->back()->with('success', 'Cover image updated!');
 }
+
+
 
 
 

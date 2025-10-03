@@ -455,7 +455,7 @@
 
                 </li>
                 <li class="nav-item">
-                    <a href="" class="nav-link{{ Request::is('add-post') ? ' active' : '' }}">
+                    <a href="{{ route('feed.create') }}" class="nav-link{{ Request::is('add-post') ? ' active' : '' }}">
                         <i class="bi {{ Request::is('add-post') ? 'bi-plus-square-fill' : 'bi-plus-square' }} icon"></i>
                         <span>Add Post</span>
                     </a>
