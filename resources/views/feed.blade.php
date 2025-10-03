@@ -30,8 +30,6 @@
     @endauth
 </div>
 
-
-
 <div class="feed-layout">
 <div class="feed-container">
     @foreach ($posts as $post)
@@ -42,7 +40,7 @@
                 <div class="feed-user-info">
                     <span class="feed-username">{{ $post->user->name }}</span>
                     <span class="feed-handle">
-                        {{ $post->user->handle }} • {{ $post->created_at ? $post->created_at->diffForHumans() : 'N/A' }}
+                        @ {{ $post->user->username }} • {{ $post->created_at ? $post->created_at->diffForHumans() : 'N/A' }}
                     </span>
                 </div>
             </div>
@@ -57,42 +55,46 @@
                 <p class="feed-caption">{{ $post->content }}</p>
             </div>
 
-            <!-- Footer INSIDE feed-post -->
             <div class="feed-post-footer">
                 <div class="feed-actions">
-                    <span class="feed-action"><i class="bi bi-heart"></i> {{ $post->likes_count ?? 0 }}</span>
+                    @auth
+                        <form action="{{ route('likes.toggle', $post) }}" method="POST" data-like-form>
+                            @csrf
+                            <button type="submit" class="feed-action" style="background: none; border: none; cursor: pointer;">
+                                <i class="bi bi-heart{{ $post->isLikedBy(auth()->user()) ? '-fill' : '' }}" style="color: {{ $post->isLikedBy(auth()->user()) ? '#ff7a85' : 'inherit' }};"></i> {{ $post->likes_count ?? 0 }}
+                            </button>
+                        </form>
+                    @else
+                        <span class="feed-action"><i class="bi bi-heart"></i> {{ $post->likes_count ?? 0 }}</span>
+                    @endauth
                     <span class="feed-action"><i class="bi bi-chat"></i> {{ $post->comments_count ?? 0 }}</span>
-                    <span class="feed-action"><i class="bi bi-share"></i> {{ $post->shares_count ?? 0 }}</span>
                 </div>
-                <a href="#" class="btn btn-primary feed-view-btn">View Details</a>
+            </div>
+
+            <div class="comments-section" style="margin-top: 16px; padding: 0 16px; border-top: 1px solid var(--border, rgba(255,255,255,.1));">
+                @foreach($post->comments as $comment)
+                    <div class="comment" style="margin-bottom: 12px; padding: 8px; background: #0b131c; border-radius: 8px; border: 1px solid rgba(255,255,255,.1);">
+                        <strong style="color: #cfe6dd;">{{ $comment->user->name }}</strong>: 
+                        <span style="color: var(--text, #e6edf3);">{{ $comment->body }}</span>
+                        <small style="color: var(--muted, #a2b3c5); display: block; margin-top: 4px;">{{ $comment->created_at->diffForHumans() }}</small>
+                    </div>
+                @endforeach
+
+                @auth
+                    <form action="{{ route('comments.store', $post) }}" method="POST" style="display: flex; gap: 8px; margin-top: 16px;">
+                        @csrf
+                        <textarea name="body" placeholder="Add a comment..." required style="flex: 1; padding: 8px; background: #0b131c; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: var(--text, #e6edf3); resize: none; height: 40px;"></textarea>
+                        <button type="submit" style="padding: 8px 16px; background: linear-gradient(180deg, #14B8A6, #0D9488); color: #051d1a; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                            Post
+                        </button>
+                    </form>
+                @endauth
             </div>
         </div>
     @endforeach
 </div>
+ @vite([ 'resources/js/feed.js'])
 
-
-    <!-- Who to Follow Sidebar
-    <div class="sidebar-right">
-        <div class="who-to-follow">
-            <h3 class="who-title">Who to follow</h3>
-            @php
-                $suggestedUsers = [
-                    ['id' => 'JM', 'name' => 'Jessica Miller', 'handle' => 'jessica_m'],
-                    ['id' => 'DW', 'name' => 'David Wilson', 'handle' => 'david_w'],
-                    ['id' => 'LB', 'name' => 'Lisa Brown', 'handle' => 'lisa_b'],
-                ];
-            @endphp
-            @foreach ($suggestedUsers as $user)
-                <div class="follow-item">
-                    <div class="follow-initials">{{ $user['id'] }}</div>
-                    <div class="follow-info">
-                        <span class="follow-name">{{ $user['name'] }}</span>
-                        <span class="follow-handle">@{{ $user['handle'] }}</span>
-                    </div>
-                    <button class="btn-follow">Follow</button>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</div> -->
 @endsection
+
+

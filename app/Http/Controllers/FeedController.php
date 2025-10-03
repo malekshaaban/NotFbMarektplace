@@ -9,11 +9,12 @@ class FeedController extends Controller
 {
     public function index()
     {
-        // Fetch posts with the user relationship
-        $posts = Post::with('user')->latest()->get();
+        $posts = Post::with(['user', 'comments.user', 'likes'])
+                     ->withCount(['likes', 'comments'])
+                     ->latest()
+                     ->get();
 
-        // Pass $posts to the Blade
-return view('feed', compact('posts'));
+        return view('feed', compact('posts'));
     }
 
 

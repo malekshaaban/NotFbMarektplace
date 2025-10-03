@@ -10,6 +10,9 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\FeedController;
 
 
+use App\Http\Controllers\LikeController;
+use App\Http\Controllers\CommentController;
+
 
 
 Route::get('/', function () {
@@ -101,4 +104,12 @@ Route::get('/', [FeedController::class, 'index'])->name('feed.index');
 Route::middleware('auth')->group(function () {
     Route::get('/feed/create', [FeedController::class, 'create'])->name('feed.create');
     Route::post('/feed', [FeedController::class, 'store'])->name('feed.store');
+});
+
+
+// NEW: Routes for user interactions (likes and comments)
+// Placed under auth middleware to ensure only logged-in users can interact
+Route::middleware('auth')->group(function () {
+    Route::post('/posts/{post}/like', [LikeController::class, 'toggle'])->name('likes.toggle');
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
 });
