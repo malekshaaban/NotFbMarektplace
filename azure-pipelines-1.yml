@@ -39,3 +39,21 @@ steps:
     echo "Running PHP linter for PHP files:"
     find . -type f -name "*.php" ! -path "./vendor/*" -exec php -l {} \;
   displayName: 'PHP syntax check'
+
+  # 5. Archive (zip) the project files
+- task: ArchiveFiles@2
+  inputs:
+    rootFolderOrFile: '$(Build.SourcesDirectory)'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+    replaceExistingArchive: true
+  displayName: 'Archive files'
+
+# 6. Publish the zipped artifact
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'drop'
+    publishLocation: 'Container'
+  displayName: 'Publish artifact'
